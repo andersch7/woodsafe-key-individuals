@@ -23,7 +23,8 @@
   h1 { font-size: 18px; font-weight: 650; margin: 0; letter-spacing: -.01em; }
   .sub { color: var(--muted); font-size: 12.5px; }
   .sticky { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
-  .tabs { display: flex; gap: 22px; overflow-x: auto; padding-top: 8px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 0 20px; padding-top: 8px; }
+  @media (max-width: 720px) { .tabs { flex-wrap: nowrap; overflow-x: auto; } }
   .tab { border: 0; background: none; color: var(--muted); padding: 8px 0 9px; cursor: pointer; font: inherit; font-weight: 500; white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; }
   .tab:hover { color: var(--ink); }
   .tab .n { font-size: 12px; margin-left: 5px; opacity: .7; font-variant-numeric: tabular-nums; }
@@ -77,6 +78,7 @@
 </style>
 </head>
 <body>
+<noscript><p style="padding:24px;font:15px system-ui">This list needs scripts to display. Download the file and open it in a web browser.</p></noscript>
 <header><div class="wrap">
   <h1>WoodSafe – Key individuals</h1>
   <div class="sub" id="sub"></div>
@@ -149,6 +151,60 @@
       waste: "Waste contractors are not public. CBRE delivers site services in Ludwigshafen; integrated facilities management is led from Ireland.",
       entry: "Ludwigshafen EHS and sustainability leads, the waste supervisor in Campoverde, and the Irish site EHS managers. Procurement entry via the OUS Facilities category manager.",
       phone: "Ludwigshafen +49 621 5890 · Sweden +46 8 684 44 600 (info@abbvie.se)" },
+    { name: "Novonesis", domain: "", pattern: "",
+      sites: "Denmark: Bagsværd (HQ), Lyngby (R&D), Kalundborg (production), Hørsholm and Avedøre (former Chr. Hansen), Græsten. Elsewhere: Saint-Germain-lès-Arpajon (FR), Nienburg and Pohlheim (DE)",
+      fit: "Target of zero waste to landfill by 2030 and three circular-packaging projects by 2030 that cut virgin plastic. A biosolutions company with many microbiology and enzyme labs, so the story of replacing fossil plastic with a bio-based material lands naturally.",
+      waste: "Facility services (cleaning, waste handling, maintenance) are outsourced, but the providers and the hazardous-waste contractor are not public.",
+      entry: "The facility-management buyer (Stefanie Meß) and the research and laboratory category lead (Outi-Kristiina Kuntola), together with the environmental operations head in Kalundborg.",
+      phone: "+45 44 46 00 00 (Bagsværd and Lyngby) · +45 45 74 74 74 (Hørsholm). Email addresses use short initials (for example xxxx@novonesis.com), so they cannot be guessed from names." },
+    { name: "Lundbeck", domain: "lundbeck.com", pattern: "",
+      sites: "Valby, Copenhagen (HQ, R&D centre and production); Lumsås (chemical production, DK); Padova (IT); Valbonne, Sophia Antipolis (FR)",
+      fit: "Already sorts hard and soft plastic waste for recycling and reuses plastic drums in Lumsås. Targets 70% recycling of general waste at all sites and lower packaging emissions, so a bio-based container fits work already under way.",
+      waste: "Contractors are not named publicly. Valby recently took on new waste-handling vendors to improve plastic sorting. Lumsås recovers solvents on site and uses an external provider for laboratory glass.",
+      entry: "The corporate HSE head and the environmental adviser in Valby, the HSE manager in Lumsås, and the Head of Laboratories. Procurement entry via the R&D and Corporate Services category lead.",
+      phone: "Valby +45 3630 1311 · Lumsås +45 3643 7000 · Valbonne +33 4 93 95 49 49" },
+    { name: "Pfizer", domain: "pfizer.com", pattern: "firstname.lastname@pfizer.com",
+      sites: "Strängnäs (SE, biotech production, the only Nordic plant); Puurs (BE); Grange Castle, Ringaskiddy, Newbridge (IE); Sandwich (UK, European R&D); Freiburg (DE); Ascoli Piceno, Catania (IT)",
+      fit: "No group-wide plastic target; each manufacturing site sets its own waste-reduction and circularity targets. That makes the site sustainability and EHS leads the people who can decide, and gives them a concrete measure to report.",
+      waste: "Ringaskiddy handles all waste, including laboratory waste and sharps, through a total-waste-management contract with an unnamed broker. ISS runs facility services at Puurs. Contractors at Strängnäs and Sandwich are not public.",
+      entry: "Start at Strängnäs: the Engineering and EHS director, the HSE coordinator and the site sustainability manager. In parallel, the procurement specialist in Freiburg who runs EU waste-management sourcing projects.",
+      phone: "Pfizer AB Sweden +46 8 550 520 00" },
+    { name: "Bayer", domain: "bayer.com", pattern: "firstname.lastname@bayer.com",
+      sites: "Turku (FI, pharma production, the main Nordic plant); Berlin, Wuppertal, Bergkamen, Leverkusen (DE); Basel area (CH); Garbagnate (IT). Nordic offices in Espoo, Stockholm, Copenhagen and Oslo.",
+      fit: "No formal group waste or plastic target, but every production site must keep its own waste plan and targets, and the Pharmaceuticals division runs an ecological sustainability programme with a dedicated waste and water lead.",
+      waste: "Leverkusen: CURRENTA runs the chemical park's waste and environmental services. Bergkamen, Berlin and Wuppertal: Bayer's own Site Management & Infrastructure Services, with parts being moved to external partners. Turku: contractor not public.",
+      entry: "Turku first: one manager holds facilities, HSE and sustainability. In Germany, the EMEA waste category lead in procurement and the waste lead of the Pharma sustainability programme.",
+      phone: "Bayer Nordic, Espoo +358 20 785 21 · Bayer AB Sweden +46 8 580 223 00 · Berlin +49 30 468 1111 · Leverkusen +49 214 30 1" },
+    { name: "Boehringer Ingelheim", domain: "boehringer-ingelheim.com", pattern: "firstname.lastname@boehringer-ingelheim.com",
+      sites: "Ingelheim (HQ), Biberach (largest R&D and biologics site), Dortmund (DE); Vienna (AT); Sant Cugat (ES); Fornovo (IT); Lyon (FR, animal health). Nordics: animal-health plant in Kalundborg (DK) and offices in Copenhagen and Stockholm.",
+      fit: "The MORE GREEN programme commits to cutting single-use plastic across operations and halving the resource footprint by 2030, with a named circular-economy manager. A fossil-free container is a direct fit.",
+      waste: "Contractors are not public. Vienna works with specialist waste partners and reports about 4,200 tonnes of waste a year, roughly 80% hazardous.",
+      entry: "The circular-economy manager and the MORE GREEN lead in the global sustainability team, the Head of EHS Germany, and the facility-management supplier strategy manager. In the Nordics, the EHS lead for Denmark.",
+      phone: "Ingelheim +49 6132 77 0 · Vienna +43 1 80105 0" },
+    { name: "Chiesi", domain: "chiesi.com", pattern: "",
+      sites: "Parma (HQ, research centre, production and biotech centre), Nerviano (IT); Blois (FR); Chippenham (UK, R&D); Stockholm/Solna (SE, R&D site and Nordic office)",
+      fit: "A certified B Corp with net zero by 2035. 14 R&D laboratories hold My Green Lab certification, which scores lab plastic and waste choices. A bio-based sharps container is an easy point to win in that scheme.",
+      waste: "Parma uses external providers for facilities and waste programmes; names are not public. An in-house Environmental Specialist role manages waste and hazardous substances.",
+      entry: "Start in Sweden: the laboratory manager at the Solna R&D site and the Nordic sustainability lead. In Parma, the general-services category manager and the HSE manager.",
+      phone: "Chiesi Pharma AB, Stockholm +46 8 753 35 20 (infonordic@chiesi.com) · Parma +39 0521 2791" },
+    { name: "Bristol Myers Squibb", domain: "bms.com", pattern: "firstname.lastname@bms.com",
+      sites: "Cruiserath, Dublin (IE, biologics production); Boudry (CH); Leiden (NL, cell therapy); Moreton (UK, R&D). Nordic headquarters office in Solna, with offices in Denmark, Norway and Finland.",
+      fit: "Goal of zero operational waste to landfill by 2040 and a Plastics Management Task Force working towards targets for lower plastic use and more sustainable materials. A green-labs programme covers more than 700 labs.",
+      waste: "Contractors are not public. BMS already recycles uncontaminated lab plastics at six sites, so lab teams are used to changing plastic routines.",
+      entry: "The Environmental Manager at Cruiserath, who runs the waste and dangerous-goods programmes, and the facilities-services category manager. In the Nordics, the Nordic EHS Manager in Solna.",
+      phone: "Cruiserath +353 1 885 4000 · Uxbridge +44 1895 523000" },
+    { name: "Johnson & Johnson", domain: "", pattern: "",
+      sites: "Uppsala (SE, J&J Vision plant making Healon); Beerse, Geel, Olen (BE); Leiden (NL); Cork and Limerick (IE); Schaffhausen (CH); Latina (IT); Val-de-Reuil (FR). Nordic offices in Solna and Copenhagen. Kenvue (consumer products) is a separate company and not included.",
+      fit: "States a goal to cut landfill waste and advance circular solutions, is a member of the Healthcare Plastics Recycling Council, and has sustainability staff working specifically on reducing fossil-based plastic.",
+      waste: "Facilities are run by J&J's own Engineering & Property Services organisation with local contractors; the waste contractors are not public. Procurement has an EMEA lead for facility soft services.",
+      entry: "Uppsala first: the EHS&S manager and the facility manager. Then the EMEA facilities procurement lead and the environmental lead for Beerse.",
+      phone: "Not published per site. Email addresses use the its.jnj.com domain with an internal ID format, so they cannot be guessed from names." },
+    { name: "Novartis", domain: "novartis.com", pattern: "firstname.lastname@novartis.com",
+      sites: "Basel (HQ, campus and research), Stein, Schweizerhalle (CH); Schaftenau, Kundl (AT); Ljubljana, Mengeš (SI); Huningue (FR). Nordic offices in Kista, Copenhagen, Oslo and Espoo. Sandoz is a separate company and not included.",
+      fit: "Target to cut waste sent for disposal by 30% by 2030. Nearly all technical R&D labs are My Green Lab certified, which scores lab plastic and waste choices. The 'plastic neutral' goal was retired, but plastic reduction through reuse and better design continues.",
+      waste: "ISS Facility Services runs facility management at the Basel campus. Veolia handles hazardous waste at Kundl and Schaftenau together with site HSE. Other sites are not public.",
+      entry: "Procurement first: the global category manager for facility management and HSE services and the regional facility-services manager (both in Prague), plus the lab-supply category manager in Basel. Then the environment lead for the Basel campus. ISS is worth approaching in parallel.",
+      phone: "Basel +41 61 324 11 11 · Novartis Sverige +46 8 732 32 00 · Denmark +45 39 16 84 00 · Finland +358 10 6133 200" },
   ];
 
   const rows = {
@@ -362,6 +418,318 @@
       ["Martin Harkin", "EHS Manager (MALONE Group, on site at AbbVie Clonshaugh)", "Dublin", "Ireland", U, W, 56, "Medium", "Contractor-side EHS manager at the Dublin site.", "martin-harkin-153675155", "x"],
       ["Benoit Charles", "Head of Procurement, Europe HQ & French Affiliate", "Paris", "France", E, P, 56, "High", "Indirect procurement for European HQ.", "benoit-charles-vol-3906557"],
     ],
+    "Novonesis": [
+      ["Henning Pedersen", "Director, Head of Environmental Operation", "Kalundborg", "Denmark", N, W, 86, "High", "Heads environmental operations at the Kalundborg production site, including waste streams and the site's sustainability strategy.", "henning-pedersen-07553827"],
+      ["Stefanie Meß", "Global Category Manager, Global Indirect Sourcing", "Copenhagen", "Denmark", N, P, 85, "High", "Buys facility management globally and covers regional procurement for the Nordics, UK and Ireland. Waste services sit under facility services.", "stefaniemess"],
+      ["Peter Ibæk", "Head of Corporate Environment, Health & Safety", "Copenhagen (Bagsværd)", "Denmark", N, W, 84, "Medium", "Corporate head of EHS; can set a group standard for hazardous-waste containers.", ""],
+      ["Outi-Kristiina Kuntola", "Global Category Lead, Research and Laboratory", "Hørsholm", "Denmark", N, P, 84, "High", "Owns the research and laboratory purchasing category, where lab waste containers are bought.", "outikk"],
+      ["Jacob Kildegaard Ragborg", "Head of Health and Safety, Region Europe", "Copenhagen (Bagsværd)", "Denmark", N, W, 82, "High", "Leads health and safety for all European sites; sharps safety falls in this remit.", "jacob-kildegaard-ragborg-4272685"],
+      ["Tine Vitved Jensen", "Scientific Category Manager", "Lyngby", "Denmark", N, P, 80, "High", "Category manager for scientific and laboratory supplies.", "tine-vitved-jensen-8b9ab9190"],
+      ["Tina Fardrup", "Facility Team Leader, Facility Management DK", "Bagsværd", "Denmark", N, L, 80, "High", "Leads a facility-management team for the Danish sites; facility services include waste handling.", "tina-fardrup-5570b711"],
+      ["Trine Hartwig Hemmingsen", "Senior Environmental Specialist", "Kalundborg", "Denmark", N, W, 78, "High", "Environmental specialist at the largest production site.", "trine-hartwig-hemmingsen-b163181"],
+      ["Jakob Ganderup", "Health & Safety Manager", "Kalundborg", "Denmark", N, W, 76, "High", "Site health and safety manager at Kalundborg.", "jakob-ganderup-b3b310a6"],
+      ["Helena Brynja Hólm", "Sustainability Partner for Europe", "Copenhagen", "Denmark", N, S, 76, "High", "Sustainability partner for the European operations; natural internal champion for a fossil-free container.", "helenabrynjaholm"],
+      ["Katrine Munch Olsen", "Specialist in Compliance, Environment and Sustainability", "Denmark", "Denmark", N, W, 74, "Medium", "Environmental compliance role; site not public.", "katrinemuncholsen"],
+      ["Kristoffer Krebs-Emborg", "Category Manager, Indirect Procurement", "Copenhagen", "Denmark", N, P, 74, "High", "Indirect procurement category manager since 2025.", "kristoffer-krebs-emborg-a496a3138"],
+      ["Christian Emil Gottlieb", "Environmental Engineer", "Kalundborg", "Denmark", N, W, 72, "High", "Working-level environmental engineer at Kalundborg.", "ce-gott"],
+      ["Olivia Eriksen", "Program Manager, Packaging & Packaging Waste Regulation", "Copenhagen", "Denmark", N, S, 72, "High", "Runs the packaging and packaging-waste programme; closest public role to plastics reduction.", "olivia-eriksen-98442058"],
+      ["Iasminy Brasil", "Laboratory Manager", "Copenhagen area", "Denmark", N, L, 72, "Medium", "Laboratory manager; exact R&D site not public.", "iasminybrasil"],
+      ["Morten Walbech Ryberg", "Senior Sustainability Manager", "Denmark", "Denmark", N, S, 70, "High", "Senior sustainability manager, in role since October 2026.", "morten-walbech-ryberg-7060b459"],
+      ["Vibeke Lyngbak", "Category Manager, MRO, CAPEX and Facility", "Copenhagen area", "Denmark", N, P, 70, "High", "Buys facility-related goods and services.", "vibeke-lyngbak-b8a1596"],
+      ["Sigurd Elvig", "Senior Manager, Head of Procurement Europe", "Denmark", "Denmark", N, P, 70, "High", "Leads procurement for Europe since May 2026.", "sigurd-elvig-46650b21"],
+      ["Sruthi Surendran", "Manager, Procurement Sustainability", "Copenhagen", "Denmark", N, S, 68, "High", "Bridges procurement and sustainability; can sponsor a greener supplier choice.", "sruthi-surendran-33123549"],
+      ["Lars Johansen", "Senior Director, Head of Site", "Avedøre", "Denmark", N, L, 68, "High", "Site head for the Avedøre production site.", "lars-johansen-134a96a"],
+      ["Stéphanie Laurent", "Quality, Environment, Health and Safety Manager", "Saint-Germain-lès-Arpajon", "France", E, W, 68, "High", "QEHS manager for the French site since May 2024.", "stephanie-laurent-916a1575"],
+      ["Rune Jørgensen", "Head of Sustainability Analytics", "Copenhagen", "Denmark", N, S, 66, "High", "Lists circular economy and zero waste among core areas.", "rune-joergensen"],
+      ["Maibritt Wiinberg", "Health & Safety Specialist", "Kalundborg", "Denmark", N, W, 66, "High", "Working-level health and safety specialist at Kalundborg.", "maibritt-wiinberg-b0aa9335"],
+      ["Stefan Floutrup Andersen", "Department Manager, Pilot Plant Operations", "Hørsholm", "Denmark", N, L, 66, "High", "Runs pilot-plant and lab operations at the Hørsholm site.", "stefan-floutrup-andersen-7304b752"],
+      ["Taís Pinheiro", "Head of ESG and Climate Leadership", "Copenhagen", "Denmark", N, S, 64, "High", "ESG lead with a waste-management and circular-economy background.", "taís-pinheiro-3655a139"],
+      ["Gustav Hammerich Hansen", "Senior Department Manager", "Lyngby", "Denmark", N, L, 64, "High", "Leads prototyping teams including lab operations at the Lyngby R&D site.", "gustav-hammerich-hansen-84451254"],
+      ["Katrine Juhl Andersen", "Manager", "Denmark", "Denmark", N, L, 64, "Medium", "Previously facility coordinator and team manager at Chr. Hansen; current scope not public.", "katrine-juhl-andersen-34945594"],
+      ["Martin Ridorf-Hansen", "Global Category Lead, MRO", "Region Zealand", "Denmark", N, P, 64, "High", "Buys maintenance and site-support supplies.", "martin-ridorf-hansen-92866b2"],
+      ["Camilla Hellemann Soerensen", "Sustainability Strategy & Development Manager", "Copenhagen area", "Denmark", N, S, 62, "High", "Sustainability strategy role.", "camillahellemann"],
+      ["Karen Holst Gundelund", "Department Manager, Fermentation Lab", "Hørsholm", "Denmark", N, L, 62, "High", "Manages a fermentation lab at Hørsholm.", "karenguj"],
+      ["Majken J.", "Health and Safety Specialist", "Zealand", "Denmark", N, W, 62, "Medium", "Health and safety specialist; surname and site not public.", "majkenjessen", "x"],
+      ["Saiqa Choudhry", "Sourcing Project Manager", "Copenhagen", "Denmark", N, P, 60, "High", "Runs sourcing projects within indirect procurement.", "saiqa-choudhry-b5247731"],
+      ["Anna Koza", "Senior Department Manager, Head of Culture Collection & Characterization", "Hørsholm", "Denmark", N, L, 58, "High", "Manages microbiology labs at Hørsholm.", "anna-koza-08972320"],
+      ["Marie Louise Nygaard Andersen", "Head of Formulation Development Operations", "Bagsværd", "Denmark", N, L, 58, "High", "Runs formulation development lab operations in Bagsværd.", "marie-louise-nygaard-andersen-65605527"],
+      ["Hjalte Traber", "Head of Environmental Operation", "Bagsværd", "Denmark", N, W, 80, "Medium", "Listed as head of environmental operation since June 2026, within corporate logistics in Bagsværd.", "hjalte-traber-aa0b965"],
+    ],
+    "Lundbeck": [
+      ["Camilla Gram Andersson", "Senior Director, Corporate Health, Safety & Environment", "Valby (Copenhagen)", "Denmark", N, W, 88, "High", "Heads corporate HSE since February 2024. Sets the waste-handling standard for Valby and Lumsås.", "camillagramandersson"],
+      ["Susanne Nørlund Madsen", "HSE Specialist and Senior Environmental Adviser", "Valby (Copenhagen)", "Denmark", N, W, 84, "High", "Long-serving environmental adviser at the headquarters and R&D site; closest to day-to-day waste routines.", "susannenorlundmadsen"],
+      ["Nichlas Van Weezel", "HSE Manager", "Lumsås", "Denmark", N, W, 84, "High", "HSE manager for the chemical production site since December 2024, where most hazardous waste arises.", "nichlas-van-weezel-61299675"],
+      ["Linda Bengtsen Frederiksen", "Senior Director, R&D & Corporate Services Category Clusters, Corporate Procurement", "Valby (Copenhagen)", "Denmark", N, P, 84, "High", "Leads the procurement clusters that cover both R&D supplies and corporate and facility services.", "linda-bengtsen-frederiksen-6a76a14"],
+      ["Tina Dige", "Senior Manager, Head of Sections (Head of Laboratories until June 2025)", "Valby (Copenhagen)", "Denmark", N, L, 74, "High", "Headed the Valby laboratories from 2017 until June 2025 and still leads sections there; knows who chooses lab waste containers.", "tina-dige-ba64017"],
+      ["Dorte Vigsø", "Senior Director, Head of Sustainability", "Valby (Copenhagen)", "Denmark", N, S, 80, "High", "Leads the sustainability strategy; senior sponsor for a plastic-reduction measure.", "dortevigsoe"],
+      ["Gitte Kobberøe Mikkelsen", "Senior Manager, Research Operations and Analytical Chemistry", "Valby (Copenhagen)", "Denmark", N, L, 80, "High", "Runs research operations and research support at the R&D centre.", "gitte-kobberøe-mikkelsen-7239874"],
+      ["Hanne Nielsen", "Operations Officer", "Valby (Copenhagen)", "Denmark", N, L, 76, "Medium", "Manages the R&D stockrooms and the animal facility, both direct users of sharps containers. Site inferred from role.", "hanne-nielsen-2a86105"],
+      ["Mark Walker", "Senior Manager, Security & Service", "Valby (Copenhagen)", "Denmark", N, L, 74, "High", "Leads site services at headquarters.", "mark-walker-04b0537"],
+      ["Thomas Knudsen", "Senior Category Manager, Corporate Procurement", "Denmark", "Denmark", N, P, 70, "High", "Senior category manager in corporate procurement.", "thomas-knudsen-19705b5"],
+      ["Patrizia Migliorini", "HSE Manager", "Padova", "Italy", E, W, 70, "High", "HSE manager at the Italian production site since 2012.", "patrizia-migliorini-ba411851"],
+      ["Audrey Colle", "HSE Manager", "Valbonne (Sophia Antipolis)", "France", E, W, 70, "High", "HSE manager at the French production site since January 2025.", "audrey-colle-78938985"],
+      ["Emilie Grenvald", "ESG Specialist", "Valby (Copenhagen)", "Denmark", N, S, 66, "High", "Works on ESG reporting, footprints and HSE audits.", "emilie-cornelius"],
+      ["Katrine Hammer", "SVP and Chief Procurement Officer", "Valby (Copenhagen)", "Denmark", N, P, 66, "High", "Head of procurement; previously responsible for R&D and laboratory equipment and consumables.", "katrine-hammer-71a80a5"],
+      ["Nicole Siebert", "Project Manager, Liquid & Sterile Department", "Valby (Copenhagen)", "Denmark", N, S, 64, "High", "Works on Lundbeck's sustainable-packaging initiative and has a circular-packaging background.", "nicole-siebert-09044bba"],
+      ["Simon Graagaard", "ESG Data Specialist", "Valby (Copenhagen)", "Denmark", N, S, 62, "High", "ESG data role with circular-economy experience.", "sgraagaard"],
+      ["Klaus H. Olesen", "Senior Director", "Region Zealand", "Denmark", N, L, 62, "Medium", "Director covering chemical engineering, maintenance and energy; likely Lumsås.", "klaus-h-olesen-199b325"],
+      ["Anna Didenko", "Global Category Manager, Professional Services and HR", "Valby (Copenhagen)", "Denmark", N, P, 62, "High", "Corporate procurement category manager with earlier facility-services category experience.", "anna-didenko-8896031b"],
+      ["Sébastien Larcher", "Director, Technical Services & Engineering", "Valbonne (Sophia Antipolis)", "France", E, L, 62, "High", "Technical services head for the French site; remit includes HSE.", "sebastien-larcher-a1671913"],
+      ["Valerio Casagrande", "HSE & Technical Advisor", "Padova", "Italy", E, W, 62, "High", "HSE adviser at the Italian site since 2024.", "valerio-casagrande-65aa04118"],
+      ["Mikkel Ahlmann Troldtoft", "Manager, Process Optimization Laboratory", "Lumsås", "Denmark", N, L, 60, "Medium", "Lab manager and former local HSE representative. Site inferred.", ""],
+      ["Lotte Schmidt-Nielsen", "Senior QC Compliance Manager", "Valby (Copenhagen)", "Denmark", N, L, 60, "High", "Heads a QC laboratory department.", "lotte-schmidt-nielsen-a30b7813"],
+      ["Thomas Borrel", "Category Manager, CAPEX", "Valby (Copenhagen)", "Denmark", N, P, 58, "High", "Buys site investments and facility equipment.", "thomas-borrel-6b8813ba"],
+      ["Jens Zaragoza-Schultz", "Director, Logistics Network", "Valby (Copenhagen)", "Denmark", N, S, 56, "Medium", "Logistics director who has driven the sustainability agenda within supply chain.", "jenszaragozaschultz"],
+      ["Ivan Sergei Anisimov", "Project Director, Technical Facility Management", "Valby (Copenhagen)", "Denmark", N, L, 68, "High", "Technical facility management at headquarters.", "ivan-sergei-anisimov-881a6317"],
+      ["Peter Holm Morsing", "Director, Technical Asset Management", "Valby (Copenhagen)", "Denmark", N, L, 62, "High", "Runs technical assets at the Valby site.", "peter-holm-morsing-2a397464"],
+    ],
+    "Pfizer": [
+      ["Pia Sjögren", "Director of Engineering & EHS", "Strängnäs", "Sweden", N, W, 90, "High", "Heads engineering and EHS at Pfizer's only Nordic plant since February 2026. Owns the waste-handling set-up on site.", "pia-sjögren-43720585"],
+      ["Marcus Strömberg", "Health, Safety and Environment Coordinator", "Strängnäs", "Sweden", N, W, 88, "High", "Hands-on HSE coordinator at the Strängnäs biotech plant; closest to the actual container choice.", "marcus-strömberg-80298b270"],
+      ["Jonas Jörnemark", "Sustainability Manager and Business Continuity Manager", "Strängnäs", "Sweden", N, S, 86, "High", "Site sustainability manager for Pfizer Health AB; a bio-based container is a measurable action for the site's own targets.", "jornemark"],
+      ["Magnus Lindberg", "Manager, Facility & Projects", "Strängnäs", "Sweden", N, L, 82, "High", "Runs facilities at the Strängnäs site, including service contracts.", "magnus-lindberg-79a0b6b4"],
+      ["Céline Kmieczak", "Strategic Procurement Specialist", "Freiburg", "Germany", E, P, 80, "High", "Drives EU indirect-procurement projects in waste management and energy. The closest buyer to waste services in Europe.", "céline-kmieczak-aa663811"],
+      ["Christina Pattoni-Townsend", "R&D EHS Lead, UK and Europe", "Sandwich", "United Kingdom", U, W, 80, "High", "EHS lead for Pfizer's European research labs, where sharps and lab waste arise daily.", "christina-pattoni-townsend-57645947"],
+      ["Kristel De Meyer", "EHS Director", "Puurs", "Belgium", E, W, 78, "High", "EHS director at Pfizer's largest European plant (sterile injectables).", "kristel-de-meyer-68164497"],
+      ["Philippe Gilot", "Senior Manager, Environment, Health and Safety", "Puurs", "Belgium", E, W, 76, "High", "Senior EHS manager at Puurs.", "philippe-gilot-5489a692"],
+      ["Simon Webb", "Senior Director, Global Operations EHS Lead, APAC and EMEA", "Sandwich", "United Kingdom", U, W, 76, "High", "Regional EHS lead for all EMEA operations; can back a multi-site trial.", "simon-webb-6ab260a"],
+      ["Orhun Başaran", "Category Management Partner, Global Energy, Real Estate & IFM", "Istanbul", "Türkiye", G, P, 76, "High", "Leads the integrated facilities-management category for EMEA across manufacturing, R&D and office sites.", "orhun-başaran-92949320"],
+      ["Sharon Morrison", "Environment, Health and Safety Manager", "Sandwich", "United Kingdom", U, W, 74, "High", "Site EHS manager at Sandwich.", "sharon-morrison-82b84333"],
+      ["Nick Elford", "International R&D Facilities Lead", "Sandwich", "United Kingdom", U, L, 74, "High", "Runs R&D facilities, including environmental services, for Pfizer's research sites outside the US.", "nickelford27"],
+      ["Jakob Holmlund", "Director, Operations", "Strängnäs", "Sweden", N, L, 74, "High", "Operations director; was Director Engineering & EHS until February 2026, so knows the waste set-up well.", "jakob-holmlund-811753a5"],
+      ["Euan Douglas", "Operational Excellence and EHS Manager", "Strängnäs", "Sweden", N, W, 74, "Medium", "Profile headline gives an EHS remit alongside operational excellence. Site inferred.", "euan-douglas-a877053a"],
+      ["Stefan Meskens", "Senior Manager, Sustainability & Business Continuity", "Puurs", "Belgium", E, S, 72, "High", "Site sustainability lead at Puurs, which reports its own recycling rate.", "stefan-meskens"],
+      ["Carmen Georgiana Bucur", "EMEA Environmental Sustainability Project Manager", "Belgium", "Belgium", E, S, 72, "High", "Runs EMEA sustainability projects including circularity.", "carmen-georgiana-bucur"],
+      ["Imelda O'Connor", "EHS Operations Leader", "Ringaskiddy", "Ireland", U, W, 72, "High", "EHS operations lead at the Cork API site.", "imelda-o-connor-ba35073b"],
+      ["Kathy McDonald", "Environment, Health and Safety Lead", "Newbridge", "Ireland", U, W, 70, "High", "Site EHS lead at Newbridge.", "kathy-mcdonald-6a7ab9178"],
+      ["Karen Donohue", "Safety & Environmental Operations Lead", "Dublin area", "Ireland", U, W, 70, "Medium", "Safety and environmental operations lead; exact Dublin site not public.", "karen-donohue-5a3397271"],
+      ["Sebastian Dierks", "Team Lead, EHS", "Freiburg", "Germany", E, W, 70, "High", "Leads the EHS team at the Freiburg plant.", "sebastian-dierks-b89057100"],
+      ["Lina Dahlman", "Facilities Engineer", "Strängnäs", "Sweden", N, L, 68, "High", "Working-level facilities engineer at Strängnäs.", "lina-dahlman-3824b294"],
+      ["Ambre Leterme", "Procurement Manager", "Paris", "France", E, P, 68, "High", "Indirect procurement covering facility management and R&D supplies in France.", "ambre-leterme-87097a48"],
+      ["Joris De Maeyer", "Director, Global EHS", "Belgium", "Belgium", E, W, 68, "High", "Global EHS director based in Belgium.", "joris-de-maeyer-51459ab"],
+      ["Luigi Scavone", "EHS Senior Manager", "Catania", "Italy", E, W, 68, "High", "Senior EHS manager at the Catania plant.", "luigi-scavone-676039b"],
+      ["Holly Lehane", "Innovation & Sustainability Team Lead", "Ringaskiddy", "Ireland", U, S, 66, "High", "Leads site energy, sustainability and solvent recovery at Ringaskiddy.", "holly-lehane-039479114"],
+      ["Joris Van Geel", "Sustainability Lead, Engineering", "Puurs", "Belgium", E, S, 66, "High", "Engineering sustainability lead at Puurs.", "joris-van-geel-1476b465"],
+      ["Raphael Nopper", "Green Team Lead, Freiburg", "Freiburg", "Germany", E, S, 64, "High", "Leads the site Green Team and sits in the manufacturing network's core green team.", "raphael-nopper"],
+      ["Andrea Fasano", "Environmental Sustainability Senior Manager", "Rome area", "Italy", E, S, 64, "High", "Environmental sustainability support across manufacturing, R&D and commercial sites.", "andrea-fasano-b253803a"],
+      ["Wafia Mekki", "Global Category Management Partner", "Greece", "Greece", E, P, 64, "Medium", "Category portfolio includes facilities.", "wafia-mekki-173b9a19"],
+      ["Andreas Kristiansson", "Manager, Utility Engineering & Maintenance", "Strängnäs", "Sweden", N, L, 62, "Medium", "Utilities and maintenance manager; site inferred.", "andreas-kristiansson-4a5b9710a"],
+      ["Patrick Aper", "EHS Engineer", "Puurs", "Belgium", E, W, 62, "High", "Working-level EHS engineer at Puurs.", "patrick-aper-490198125"],
+      ["Jasmin Velasco-Escueta", "Global Category Management Partner", "Thessaloniki", "Greece", E, P, 62, "Medium", "Earlier category remit included laboratory supplies.", "jasmin-velasco-escueta-a9a2aa78"],
+      ["Christophe Van Sande", "HSE Supervisor", "Puurs", "Belgium", E, W, 60, "High", "HSE supervisor at Puurs.", "christophe-van-sande-06a186b1"],
+      ["Patricia Behan", "Environmental Health and Safety Specialist (contractor, FPK Engineering)", "Grange Castle", "Ireland", U, W, 58, "Medium", "On-site EHS specialist at Grange Castle, employed through FPK Engineering.", "patricia-behan-67427aa3", "x"],
+      ["Barry Dillon", "Director of Product Sustainability, Global EHS", "United Kingdom", "United Kingdom", U, S, 58, "High", "Product sustainability and green chemistry; influence rather than a buyer.", "barry-dillon-227b5612"],
+      ["Sean Logan", "Facilities Manager, Pfizer UK", "Sandwich", "United Kingdom", U, L, 64, "Medium", "Facilities manager at Sandwich since June 2023. His profile also lists a facility role for Asymchem at the same site since August 2024, so confirm which employer he acts for.", "sean-logan-49519a166"],
+      ["Fredrik Tuisku", "Manager, Tech Services", "Strängnäs", "Sweden", N, L, 66, "High", "Technical services manager at the Strängnäs plant.", "fredrik-tuisku-b0b88312"],
+      ["Ellen Van De Velde", "Senior Manager, Lab Operations", "Puurs", "Belgium", E, L, 66, "High", "Runs laboratory operations at Puurs.", "ellen-van-de-velde-34170432"],
+      ["Claire Page", "Biosafety Site Lead and Research Laboratory Manager", "Grange Castle", "Ireland", U, L, 72, "High", "Biosafety lead for the Grange Castle biotech site since 2021, alongside managing a research laboratory. Biohazard and sharps waste routines sit with this role.", "claire-page-a78a2549"],
+      ["Emerik De Sadeleer", "Lab Manager", "Puurs", "Belgium", E, L, 60, "High", "Lab manager at Puurs.", "emerikdesadeleer"],
+    ],
+    "Bayer": [
+      ["Heikki Huttunen", "Site Facility & Utility Operation and HSE & Sustainability Manager", "Turku", "Finland", N, W, 92, "High", "One person holds facilities, HSE and sustainability for Bayer's Nordic production site since January 2025. The decision-maker for a container switch in Turku.", "heikki-huttunen-1a0a14b2"],
+      ["Stefan Ohmann", "Regional Category Lead, Site Services EMEA and Waste EMEA", "Germany", "Germany", E, P, 88, "High", "Owns the waste category for all of EMEA, plus facility and disposal services. The single most relevant buyer at Bayer.", "stefan-ohmann-a3265164"],
+      ["Taina Tuominen", "HSE Specialist and Occupational Health and Safety Manager", "Turku", "Finland", N, W, 86, "High", "OHS manager at the Turku plant since January 2025; sharps safety sits here.", "taina-tuominen-48035011"],
+      ["Stephan Geschinsky", "Head of Waste Management and Waste Representative", "Berlin", "Germany", E, W, 84, "High", "Head of waste management and statutory waste officer at the Berlin site since January 2025.", ""],
+      ["Annika Kern", "Strategy Project Lead; Waste & Water Lead, Pharma Ecological Sustainability", "Berlin", "Germany", E, S, 82, "High", "Leads the waste workstream of the Pharmaceuticals division's ecological sustainability programme.", "annika-kern-13706a2b8"],
+      ["Salla Haapakka", "HSE Specialist", "Turku", "Finland", N, W, 80, "High", "Works on design for environment, sustainable materials and recycled plastics at Turku.", "salla-haapakka-24b3664"],
+      ["Andreas Marjoram", "Head of Site Management Wuppertal and Head of HSE", "Wuppertal", "Germany", E, W, 80, "High", "Heads HSE for the Wuppertal, Bergkamen and Berlin pharma sites.", "andreas-marjoram-42ba6994"],
+      ["Hanna Rautalin", "HSE Specialist", "Turku", "Finland", N, W, 78, "High", "Working-level HSE specialist at Turku.", "hrautalin"],
+      ["Jenna Hiltunen", "Facility and Site Service Coordinator", "Turku", "Finland", N, L, 78, "High", "Coordinates site services at Turku, the level where waste containers are ordered and handled.", "jenna-hiltunen-7285021a3"],
+      ["Fabian Krystossek", "Category Manager, Facility Management & Real Estate EMEA", "North Rhine-Westphalia", "Germany", E, P, 78, "High", "Buys facility management for EMEA.", "fabiankrystossek"],
+      ["Sabrina Schroeder", "Sustainability Manager", "Leverkusen", "Germany", E, S, 76, "High", "Works on the Pharmaceuticals division's global water, waste and circularity strategy.", "dr-sabrina-schroeder-b8550132"],
+      ["Johanna Pensas", "Associate Principal Engineer and Sustainability Lead, Manufacturing Science & Technology", "Turku", "Finland", N, S, 72, "High", "Sustainability lead for medical-device manufacturing science at Turku, with a polymer and packaging background.", "johanna-pensas-7b2ba912"],
+      ["Stephan Beermann", "Project Procurement Lead, CapEx (also lists Category Manager, Site Services EMEA)", "Leverkusen", "Germany", E, P, 64, "Medium", "Main role since September 2022 is project and CapEx procurement; still lists the site-services category, so he can point to the current owner.", "stephanbeermann"],
+      ["Aleksandar Putic", "VP, Head of Global Pharma Sustainability Program", "Leverkusen", "Germany", E, S, 70, "High", "Leads the Pharmaceuticals division's sustainability programme; senior sponsor.", "aleksandar-dr-putic-5a72a3137"],
+      ["Sebastian Braun", "VP, Head of Environmental Sustainability, Protection & Remediation", "Leverkusen", "Germany", E, W, 68, "High", "Corporate head of environmental protection for Bayer AG.", "sebastian-braun-430b1a95"],
+      ["Anke Schmedtmann", "Procurement Senior Assistant, Site Management & Infrastructure Services", "Bergkamen", "Germany", E, P, 60, "Medium", "Material and procurement support for Bergkamen, Wuppertal and Bitterfeld since March 2024; local sourcing there covers waste and utilities.", "anke-schmedtmann-5916b8181"],
+      ["Thomas Betzel", "Principal Laboratory Manager", "Berlin", "Germany", E, L, 68, "High", "Laboratory manager at the Berlin R&D site since 2021.", "thomas-betzel-930b907a"],
+      ["Thomas Kuhlmann", "Lab Manager", "Wuppertal", "Germany", E, L, 64, "High", "Lab manager at the Wuppertal research site.", "thomas-kuhlmann-497157b0"],
+      ["Guido Hackenbroich", "Environment, Health and Safety Manager", "Leverkusen", "Germany", E, W, 64, "Medium", "EHS manager in Leverkusen; employment dates not visible.", "guido-hackenbroich-9298ba341"],
+      ["Michael Oertlin", "Environmental Manager, HSE", "Basel area (Muttenz)", "Switzerland", E, W, 64, "High", "Environmental manager for the Basel-area site since November 2024.", "michael-oertlin-7b924511b"],
+      ["Jens Warnock", "Assistant Facility Manager", "Copenhagen", "Denmark", N, L, 62, "High", "Facility contact for Bayer's Danish office; small volumes but a Nordic foothold.", "jens-warnock-2a743a195"],
+      ["Michael Kessler", "Global HSE Manager", "Leverkusen", "Germany", E, W, 62, "High", "Global HSE manager covering contractors, warehouses and transport.", "kessler-hse"],
+      ["Claas Michalik", "Unit Head, Infrastructure Plants", "Wuppertal", "Germany", E, L, 62, "High", "Runs site infrastructure plants at the Wuppertal production site.", "claas-michalik-4b0414134"],
+      ["Niccolò L. E. Senaldi", "Head of Infrastructure & Utilities", "Garbagnate", "Italy", E, L, 62, "Medium", "Infrastructure head at the Italian pharma plant. No profile link found.", ""],
+      ["Marielle Delin", "HSE Manager, France", "Lyon", "France", E, W, 62, "High", "Country HSE lead for France since July 2025.", "marielle-delin-2b30b210a"],
+      ["Adam Nitsche", "Operations Manager, Research Compound Logistics", "Wuppertal", "Germany", E, L, 60, "High", "Runs compound logistics operations for research.", "adam-nitsche-84a95b159"],
+      ["Janina Boyken", "Laboratory Head", "Berlin", "Germany", E, L, 60, "High", "Laboratory head at the Berlin R&D site.", "janina-boyken-199a60112"],
+      ["Clara Grüning", "Climate Manager", "North Rhine-Westphalia", "Germany", E, S, 54, "High", "Climate manager since March 2025; previously ran the Pharma ecological footprint programme, so she knows the waste workstream owners.", "clara-gruening"],
+      ["Joël Vidal", "QHSE Manager", "Villefranche-sur-Saône", "France", E, W, 56, "High", "QHSE manager at a Crop Science site; less sharps-relevant than pharma sites.", "joël-vidal-749862110"],
+      ["Daniel Lawton", "Cluster Lead, Quality, Radiopharmaceuticals", "Oslo", "Norway", N, W, 72, "Medium", "Leads the quality, health and safety and environmental management systems at Bayer's radiopharmaceutical site in Oslo.", "daniel-lawton-1930aa18"],
+      ["Lene Andersen", "Senior Scientist and Lab Team Lead, Analytical Development and QC", "Oslo", "Norway", N, L, 68, "High", "Leads a QC lab team at the Oslo radiopharmaceutical site.", "lene-andersen-693aa3b0"],
+      ["Vegar Stockmann", "Head of Commercial Production", "Oslo", "Norway", N, L, 64, "High", "Runs commercial production at the Oslo site since 2020.", "vegar-stockmann-801a9437"],
+    ],
+    "Boehringer Ingelheim": [
+      ["Anthony Njuguna Matheri", "Global Senior Manager, Sustainability (Circular Economy & Resource Use)", "Ingelheim area", "Germany", E, S, 84, "High", "Owns circular economy and resource use in the global sustainability team; single-use plastic reduction is his brief.", "dr-ing-anthony-njuguna-matheri-94772175"],
+      ["Carsten Rosner", "Head of EHS Germany", "Ingelheim", "Germany", E, W, 82, "High", "Heads EHS for all German sites since May 2025.", "carstenrosner"],
+      ["Ingo Weiss", "Global Head of Environment & Sustainability Management; MORE GREEN Programme Lead", "Ingelheim area", "Germany", E, S, 82, "High", "Leads the MORE GREEN environmental programme, which commits to cutting single-use plastic in operations.", "ingo-weiss-484879119"],
+      ["Daniel Thamm", "Manager, Global Facility Management Supplier Strategy", "Ingelheim", "Germany", E, P, 82, "High", "Sets the global supplier strategy for facility management, including outsourced services.", "daniel-thamm-998b56185"],
+      ["Richard Cheeseman", "Global Head of Facility Management", "Ingelheim", "Germany", E, L, 78, "High", "Global head of facility management.", "richard-cheeseman"],
+      ["Sascha Waidmann", "Head of Unit, Safety, Environment & Sustainability", "Vienna", "Austria", E, W, 76, "High", "Leads safety, environment and sustainability at the Vienna site, where about 80% of waste is hazardous.", "sascha-waidmann-2357a2142"],
+      ["Susanne Lewandowski", "Environmental Protection", "Biberach", "Germany", E, W, 76, "High", "Environmental protection role at the largest R&D and biologics site; closest public role to waste handling there.", "susanne-lewandowski-3a550a52"],
+      ["Florian Jaumann", "Director, Global Sourcing Indirect", "Biberach", "Germany", E, P, 76, "High", "Leads indirect sourcing for laboratory services; previously global lead buyer for lab supplies.", "dr-florian-jaumann-165778a9"],
+      ["Nick Lee Munch Øgendahl", "Head of HR, Denmark, Norway and Animal Health Nordics; EHS Lead", "Copenhagen", "Denmark", N, W, 74, "High", "Holds the EHS lead responsibility for the Danish organisation, including the Kalundborg animal-health plant, alongside HR.", "nickoegendahl"],
+      ["Benjamin Baldschus", "EHS Manager", "Biberach", "Germany", E, W, 74, "High", "EHS manager at Biberach.", "benjamin-baldschus-35061b167"],
+      ["Susanne Eywo", "Regional Head of EHS, Regional Center Vienna", "Vienna", "Austria", E, W, 74, "High", "Regional EHS head for the Vienna-run region.", "susanne-eywo-5828a375"],
+      ["Holger Enderle", "Senior EHS Manager", "Ingelheim", "Germany", E, W, 72, "High", "Senior EHS manager at headquarters.", "dr-holger-enderle-4a113831"],
+      ["Michael Swieter", "Head of Site Management, Ingelheim", "Ingelheim", "Germany", E, L, 72, "High", "Runs site management for the Ingelheim campus.", "michael-swieter-76031127b"],
+      ["Edo D.", "Head of Facilities and Engineering, Region MIDI (includes the Nordics)", "Region MIDI", "Europe", E, L, 68, "Medium", "Regional lead for a merged EHS, security and facilities function covering Denmark, Sweden, Norway and Finland. Surname not public.", "edo-d-19185327", "x"],
+      ["Jörg Angelkort", "EHS Manager", "Ingelheim", "Germany", E, W, 68, "High", "EHS manager at Ingelheim.", "jörg-angelkort-742990139"],
+      ["Eva Kamenšek Boureghda", "Manager, Global Environment and Sustainability", "Ingelheim", "Germany", E, S, 68, "High", "Works in the global environment and sustainability team.", "eva-kamenšek-boureghda-6a7a55112"],
+      ["Mirjam Hubmann-Tauber", "Head of EHS, OneHP", "Vienna", "Austria", E, W, 68, "High", "EHS head for the human-pharma organisation in Vienna.", "mirjam-hubmann-tauber-1ab2773b7"],
+      ["Cécile Prévost", "Environment & Sustainability Manager", "Lyon", "France", E, S, 68, "High", "Environment and sustainability manager for the Lyon animal-health sites.", "cecileprevost-sustainibility"],
+      ["Matthias Mag", "Corporate Senior EHS and Sustainability Manager", "Ingelheim area", "Germany", E, S, 66, "High", "Corporate EHS and sustainability role.", "dr-matthias-mag-a137a543"],
+      ["Katja Kunnas", "Senior Sourcing Manager", "Ingelheim", "Germany", E, P, 66, "Medium", "Previously led the global facility management and energy category.", "katja-kunnas-b2391127"],
+      ["Markus Lampert", "Senior Manager, EHS Services", "Vienna", "Austria", E, W, 66, "High", "Runs EHS services in Vienna.", "markus-lampert-a98865106"],
+      ["Vera Sproll", "Facility Management", "Biberach", "Germany", E, L, 66, "High", "Facility management at Biberach.", "vera-sproll-00743847"],
+      ["Nghia Pham", "Manager, Environment and Sustainability Management", "Ingelheim", "Germany", E, S, 64, "High", "Environment and sustainability management team.", "nghiapham6868"],
+      ["Mauro Arrigoni", "Global EHS Head of Commercial Sites", "Bergamo", "Italy", E, W, 64, "High", "EHS head for commercial sites worldwide.", "mauro-arrigoni-a74b5947"],
+      ["Sascha G. Richter", "Senior Manager, Global Strategy Real Estate & Facility Management", "Ingelheim", "Germany", E, L, 64, "High", "Facility management strategy role.", "sascha-g-richter-925b8345"],
+      ["Frank Runge", "Clinical Pharmacology Lead and Laboratory Manager", "Biberach", "Germany", E, L, 60, "High", "Laboratory manager at Biberach since 2017, now alongside a clinical pharmacology lead role.", "frank-runge-3673a8127"],
+      ["Augusto Muench", "Corporate Head of Sustainability", "Ingelheim", "Germany", E, S, 62, "High", "Corporate head of sustainability; senior sponsor.", "augusto-muench-809b022"],
+      ["Selvaraj Balasubramaniam", "Head of EHS, Animal Health Corporate Centre", "Ingelheim", "Germany", E, W, 62, "High", "EHS head for the animal-health business, which includes the Kalundborg plant.", "selvaraj-balasubramaniam-m-a-b95a6a28"],
+      ["Andrea Freund-Kremer", "Sustainability Manager", "Ingelheim area", "Germany", E, S, 60, "High", "Sustainability manager.", "andrea-freund-kremer-879b54157"],
+      ["Yoann Germain", "Sustainability Manager, France", "France", "France", E, S, 60, "High", "Country sustainability manager.", "yoann-germain-0aa220a8"],
+      ["Ana Moreno", "Digital & Innovation Officer; Sustainability Lead Spain", "Barcelona area", "Spain", E, S, 60, "High", "Leads the MORE GREEN work in Spain alongside another role.", "ana-moreno-35743316"],
+      ["Christoph Wetzel", "Head of Laboratory", "Biberach", "Germany", E, L, 58, "High", "Laboratory head at Biberach.", "christoph-wetzel-770b4a160"],
+      ["Sara Gärtner Krag-Jensen", "Site Head & Plant Director", "Kalundborg", "Denmark", N, L, 80, "High", "Runs the Kalundborg animal-health plant since April 2024, including production, QA, technical service and spending. The decision-maker for the only Nordic production site.", "sarakragjensen"],
+      ["Mogens Winkel", "Head of Production", "Kalundborg", "Denmark", N, L, 66, "High", "Production head at Kalundborg since June 2026.", "mogens-winkel-win"],
+      ["Ann Sofie Forssling", "Head of Quality, Denmark", "Kalundborg", "Denmark", N, L, 60, "High", "Quality head at Kalundborg, covering the site's quality labs.", "ann-sofie-forssling-09623547"],
+    ],
+    "Chiesi": [
+      ["Farideh Sabri", "Laboratory Manager & Health and Safety Coordinator", "Stockholm (Solna R&D site)", "Sweden", N, L, 92, "High", "Runs the lab and is the health and safety coordinator at Chiesi's Swedish R&D site. The person who chooses and orders lab waste containers there.", "farideh-sabri-phd-4542834"],
+      ["Simon Hoge", "Shared Value & Sustainability Lead, Nordics", "Stockholm", "Sweden", N, S, 82, "High", "Sustainability lead for the Nordic organisation of a B Corp-certified company; natural internal champion.", "simonhoge"],
+      ["Alessandro Mezzadri", "Category Manager, General Services & Materials", "Parma", "Italy", E, P, 80, "High", "Buys general services and materials, the category closest to waste services and containers.", "alessandro-mezzadri-18407610"],
+      ["Jonas Lindeborg", "Supply Chain & Procurement Lead, Nordics", "Stockholm", "Sweden", N, P, 78, "High", "Leads procurement for the Nordic organisation.", "jonas-lindeborg-aaa8b78"],
+      ["Alessandra Fava", "HSE Manager and Safety Officer (interim)", "Parma (San Leonardo and Fontevivo)", "Italy", E, W, 78, "High", "HSE manager for the San Leonardo and Fontevivo production sites since July 2026.", "alessandra-fava-3a8b591b8"],
+      ["Barbara Rabaglia", "Global Asset, Facility and Industrial Services Procurement Manager", "Parma", "Italy", E, P, 78, "High", "Buys facility and industrial services globally.", "barbara-rabaglia-11528249"],
+      ["Andrea Volpato", "VP, Global Health, Safety & Environment", "Parma", "Italy", E, W, 76, "High", "Global head of HSE; can set a group standard.", "andrea-volpato-10ba80b"],
+      ["Lucilla D'Adamo", "Head of Global HSE Operations", "Parma", "Italy", E, W, 76, "High", "Leads HSE operations across sites.", "lucilla-d-adamo-2924069"],
+      ["Chiara De Lorenzo", "Corporate Environmental Compliance Manager", "Parma", "Italy", E, W, 76, "High", "Handles environmental compliance and relations with environmental authorities.", "chiara-de-lorenzo-96079361"],
+      ["Michela Bellomi", "Senior Director, Indirect Procurement", "Parma area", "Italy", E, P, 76, "High", "Heads indirect procurement globally.", "michela-bellomi-26709253"],
+      ["Maria Pia Fusé", "Head of Headquarters Facility Management & General Services", "Parma", "Italy", E, L, 76, "High", "Runs facility management and general services at headquarters.", "maria-pia-fusé-78731735"],
+      ["Valeria Cavatorta", "Shared Value & Sustainability Business Partner, R&D", "Parma", "Italy", E, S, 74, "High", "Sustainability partner for R&D, where 14 labs hold My Green Lab certification.", "valeria-cavatorta-7b202714"],
+      ["Margherita Gianferrari", "Environmental Subject Matter Expert", "Parma", "Italy", E, W, 70, "High", "Environmental specialist at Parma.", "margherita-gianferrari-b057a1142"],
+      ["Cecilia Plicco", "Senior Director, Shared Value and Sustainability", "Parma", "Italy", E, S, 68, "High", "Senior sustainability leader for the group.", "cecilia-plicco-0551ab84"],
+      ["Karin Solberg", "Procurement Specialist, Nordics", "Stockholm", "Sweden", N, P, 68, "High", "Working-level buyer in the Nordic organisation.", "karin-solberg-879600279"],
+      ["Sven Hesse", "Head of Procurement & Facility Management, Germany; Regional Procurement Leader, EU Mid-size Countries", "Hamburg", "Germany", E, P, 68, "High", "Combines procurement and facility management and leads procurement for the mid-size EU countries.", "sven-hesse-187a1a108"],
+      ["Nicoletta Carolì", "Senior Health, Safety & Environment Specialist", "Parma", "Italy", E, W, 66, "High", "Senior HSE specialist at Parma.", "nicoletta-carolì-19896223"],
+      ["Diane Lad", "Head of HSE & Asset Management", "Manchester", "United Kingdom", U, W, 66, "High", "HSE and asset head for Chiesi UK since July 2025.", "diane-lad-46245311b"],
+      ["Noémie Rambeau", "Health, Safety, Environment and Energy Officer", "Blois (La Chaussée-Saint-Victor)", "France", E, W, 66, "High", "HSE officer at the French production site since August 2024.", "noémie-rambeau-2375541b8"],
+      ["Sara Bottini", "Laboratory Manager", "Parma", "Italy", E, L, 66, "High", "Manages the device-development laboratory.", "sara-bottini-7bb8b828"],
+      ["Mario Conte", "Microbiological Laboratory Manager", "Parma", "Italy", E, L, 66, "High", "Manages the microbiology laboratory.", "mario-conte-a980731b9"],
+      ["Marco Valtorta", "Global Category Manager, Technical Development", "Milan area", "Italy", E, P, 66, "High", "R&D procurement category manager.", "marco-valtorta-6701b8258"],
+      ["Michele Sassanelli", "Head of Global HSE Management & Auditing", "Parma", "Italy", E, W, 64, "High", "Leads HSE management systems and audits.", "michele-sassanelli-2b6a879"],
+      ["Pia Hydén", "Head of Candidate Development & Characterization", "Stockholm (Solna R&D site)", "Sweden", N, L, 62, "High", "R&D department head at the Swedish site.", "pia-hydén-a6571a53"],
+      ["Jaspreet Singh", "Head of R&D Operations, Global Rare Diseases", "Parma", "Italy", E, L, 62, "High", "Runs R&D operations for the rare-disease unit, which includes the Swedish site.", "jaspreet-singh-6421b659"],
+      ["Chiara Mazzoli", "Senior Director, PFAS Program & R&D Sustainability Projects Leader", "Parma", "Italy", E, S, 62, "High", "Leads R&D sustainability projects.", "chiara-mazzoli-3bb71421"],
+      ["Claudia Lazzari", "Shared Value & Sustainability Lead", "Parma", "Italy", E, S, 62, "High", "Sustainability lead.", "claudialazzari"],
+      ["Andrea Alberton", "Facility Maintenance Manager", "Parma", "Italy", E, L, 62, "High", "Facility maintenance manager at Parma.", "andrea-alberton-12364367"],
+      ["Katja Möller-Hackbarth", "Lead, In Vitro Pharmacology & Bioanalytics", "Stockholm (Solna R&D site)", "Sweden", N, L, 60, "High", "Leads a lab group at the Swedish site.", "katjamoellerhackbarth"],
+      ["Luca Greggio", "Shared Value & Sustainability Regional Coordinator, EU Mid-size Countries", "Vienna", "Austria", E, S, 60, "High", "Regional sustainability coordinator, also responsible for HSE at the Vienna office.", "luca-greggio-0aa9041a4"],
+      ["Melissa Spinoso", "HSE Specialist", "Parma", "Italy", E, W, 60, "High", "HSE specialist at Parma.", "melissa-spinoso"],
+      ["Eleonora Bardi", "Lab Testing Team Head, R&D", "Parma", "Italy", E, L, 60, "High", "Heads an R&D lab-testing team.", "eleonora-bardi-7ab5221b5"],
+      ["Giulia De Nadai", "Sustainable Product Manager", "Parma", "Italy", E, S, 58, "High", "Product sustainability role.", "giulia-de-nadai"],
+    ],
+    "Bristol Myers Squibb": [
+      ["Ross Kearney", "Environmental Manager", "Cruiserath (Dublin)", "Ireland", U, W, 88, "High", "Runs the waste-management and dangerous-goods programmes at BMS's largest European plant and leads its Go Green team.", "ross-kearney-2520858b"],
+      ["Natalia Gómez Navas", "Senior Manager, Environmental EHSS", "Dublin", "Ireland", U, W, 82, "High", "Senior environmental manager for Ireland and point of contact for waste and sustainability standards.", "nataliagomeznavas"],
+      ["Sean O'Rourke", "Environment, Health and Safety Manager", "Cruiserath (Dublin)", "Ireland", U, W, 80, "High", "Site EHS manager at Cruiserath since November 2021.", "sean-o-rourke-45016614b"],
+      ["Pat Browne", "Associate Director, Facilities & Soft Services", "Cruiserath (Dublin)", "Ireland", U, L, 80, "High", "Runs facilities and soft services, where waste collection sits, at Cruiserath.", "pat-browne-7248ba19"],
+      ["Lisa Jones", "Senior Manager, Category Facilities Services", "Chester", "United Kingdom", U, P, 80, "High", "Category manager for facilities services since November 2024, covering soft and hard FM and site services.", "lisa-jones-mcips-9341b5157"],
+      ["Shagy Bashiri", "Nordic EHS Manager", "Solna (Nordic headquarters)", "Sweden", N, W, 78, "High", "Responsible for EHS across the Nordic countries. Offices only, so volumes are small, but a direct Nordic way in.", "shagy-bashiri-56967b98"],
+      ["David Lawlor", "Director, Strategic Sourcing & Procurement, Site Operations", "Cruiserath (Dublin)", "Ireland", U, P, 78, "High", "Leads site sourcing at Cruiserath, including facility services and indirect materials.", "david-lawlor-937176128"],
+      ["Maja Čale", "Environment, Occupational Health, Safety and Sustainability Manager", "Boudry", "Switzerland", E, W, 76, "High", "EHS and sustainability manager at the Swiss manufacturing site since February 2024.", "maja-čale-36036b121"],
+      ["Chris Tonge", "Director, Environmental Health, Safety & Sustainability", "Dublin", "Ireland", U, W, 76, "High", "EHS and sustainability director in Ireland.", "chris-tonge-205440102"],
+      ["Mark Pearson", "Senior Environment, Health and Safety Manager", "Moreton (R&D centre)", "United Kingdom", U, W, 76, "High", "EHS manager for the UK R&D centre.", "mark-pearson-2b8188b0"],
+      ["Peter Davis", "Director of Site Operations & EHS", "Moreton (R&D centre)", "United Kingdom", U, L, 76, "High", "Runs site operations and EHS at the UK R&D centre.", "peter-davis-acma-cgma-chartered-mcipd-2aa533110"],
+      ["Jerome Drevon-Barreaux", "Group Director, Indirect Sourcing", "Paris area", "France", E, P, 76, "High", "Holds global category responsibility for facilities management.", "jerome-drevon-barreaux"],
+      ["Brian Schmidt", "Executive Director, EHSS", "Boudry", "Switzerland", E, W, 64, "Medium", "Listed as senior EHS leader at Boudry. The re-check only found a different person of the same name who left BMS, so confirm before contacting.", "brian-schmidt-64624315"],
+      ["Noel Murphy", "Director, Biologics Site Operations, Strategic Sourcing & Procurement", "Cruiserath (Dublin)", "Ireland", U, P, 74, "High", "Leads sourcing for biologics site operations.", "noel-murphy-4511a740"],
+      ["Ruben Koster", "Manager, QC Lab Services", "Leiden", "Netherlands", E, L, 74, "High", "Runs lab services for quality control at the cell-therapy plant, including lab consumables and waste routines.", "mrrubenkoster"],
+      ["Liubovi Meinhardt", "Senior Category Manager", "Boudry", "Switzerland", E, P, 70, "Medium", "Category remit includes QC laboratory consumables and equipment.", "liubovi-meinhardt-capp-casp-ab386a12b"],
+      ["Keely Bergqvist Lane", "Senior Manager, EHSS UK", "Chester", "United Kingdom", U, W, 66, "High", "EHS manager for UK commercial sites.", "keely-bergqvist-lane"],
+      ["Sebastião Coutinho", "Director, Environmental, Occupational Health, Safety and Sustainability", "Switzerland", "Switzerland", E, W, 66, "High", "EHS and sustainability director based in Switzerland.", "sebastiaocoutinho"],
+      ["Linda Boele", "Director, Head of Quality Control", "Leiden", "Netherlands", E, L, 66, "High", "Heads the QC laboratories at Leiden since November 2026.", "lindaboele"],
+      ["Briana Marvuglio", "Executive Director, Environment & Sustainability Enablement", "United States (global role)", "United States", G, S, 64, "High", "Leads global programmes on waste, green materials and sustainable sourcing.", "briana-marvuglio"],
+      ["John Lambe", "Global Head of Safety and Manufacturing EHS", "Ireland", "Ireland", U, W, 64, "High", "Global safety head based in Ireland.", "johnlambeehs"],
+      ["John Moran", "Senior Facilities Manager", "Uxbridge", "United Kingdom", U, L, 64, "High", "Facilities manager for Uxbridge and the Belgian offices.", "john-moran-ciwfm-15349341"],
+      ["Ciara Plunkett", "Senior Manager, QC Materials Management", "Cruiserath (Dublin)", "Ireland", U, L, 64, "High", "Manages QC lab materials at Cruiserath.", "ciaraplunkett"],
+      ["Clare Rawlinson-Malone", "Executive Director, Moreton Site Lead", "Moreton (R&D centre)", "United Kingdom", U, L, 62, "High", "Site lead for the UK R&D centre.", "clarerawlinsonmalone"],
+      ["Emma Byrne", "Manager, Industrial Hygiene", "Cruiserath (Dublin)", "Ireland", U, W, 62, "High", "Industrial hygiene manager.", "emma-byrne-53844ba3"],
+      ["Polina Baikuzieva", "Site Procurement Sourcing Manager, Indirect Purchases and CAPEX", "Boudry", "Switzerland", E, P, 68, "High", "Buys indirect goods and services for the Boudry site since 2022.", "polina-baikuzieva-839b3625"],
+      ["Walter Kissling", "Associate Director, Facility Site Lead", "Munich", "Germany", E, L, 60, "High", "Facility lead for the German office.", "walter-kissling-5951894a"],
+      ["Sinead Ryan", "QC Manager", "Cruiserath (Dublin)", "Ireland", U, L, 60, "High", "QC lab manager at Cruiserath.", "sinead-ryan-018b7746"],
+      ["Fernando Herrera", "Senior Manager, QC Analytical Technical Support", "Boudry", "Switzerland", E, L, 58, "High", "QC laboratory support manager at Boudry.", "fernando-herrera-70a955"],
+    ],
+    "Johnson & Johnson": [
+      ["Sara Abrahamsson", "EHS&S Manager", "Uppsala (J&J Vision plant)", "Sweden", N, W, 92, "High", "Site-wide EHS and sustainability manager at J&J's Swedish production site since September 2022. Owns waste routines there.", "sara-abrahamsson-24772897"],
+      ["Magnus Thunell", "Facility and Security Manager", "Uppsala (J&J Vision plant)", "Sweden", N, L, 86, "High", "Facility manager at the Uppsala plant since February 2023; facility services include waste handling.", "magnus-thunell-9a1996b3"],
+      ["An Nevejan", "Environmental Manager Lead, Beerse & Olen", "Beerse", "Belgium", E, W, 84, "High", "Environmental lead for the main Belgian pharma campus; the closest named role to waste management there.", "an-nevejan"],
+      ["Joost Vos", "Senior Manager, EMEA Facilities (procurement)", "EMEA", "Europe", E, P, 84, "High", "EMEA procurement lead for facility soft services, the contract family that covers waste collection.", "joostvos"],
+      ["Joachim Boëthius", "Senior Manager, FM Services EMEA", "Stockholm area", "Sweden", N, L, 80, "High", "Leads facility-management services for EMEA from Sweden and previously ran Nordic facilities and EHS.", "joachim-boéthius-132888a"],
+      ["Antonietta Gorrasi", "Senior EHS Manager, Beerse & Olen", "Beerse", "Belgium", E, W, 78, "High", "Senior EHS manager for the Beerse and Olen sites since January 2026.", "antoniettagorrasi"],
+      ["Ann Buts", "Director, Facility Management Belgium", "Beerse", "Belgium", E, L, 78, "High", "Heads facility management for all Belgian sites since September 2025.", "ann-buts-56658a35"],
+      ["Inez Jordens", "EHS Site Lead, Beerse", "Beerse", "Belgium", E, W, 76, "High", "EHS site lead at Beerse.", "inez-jordens-bb85737"],
+      ["Leen Van Zeijl", "EHS&S Site Lead", "Leiden", "Netherlands", E, W, 76, "High", "EHS and sustainability site lead at Leiden Biologics.", "leen-van-zeijl-2ab01411"],
+      ["Ida Simmonds", "Campus Manager, Denmark, Norway & Finland", "Copenhagen", "Denmark", N, L, 76, "High", "Runs workplace and facility services for the Janssen and MedTech offices in three Nordic countries.", "isimmonds"],
+      ["Lena Östlund", "Campus Manager", "Solna", "Sweden", N, L, 74, "High", "Campus manager for the Swedish office.", "lena-östlund-2744292a"],
+      ["Dieter Verheyen", "Senior Manager, Facility Management", "Beerse", "Belgium", E, L, 74, "High", "Facility management at the Beerse campus.", "dieter-verheyen"],
+      ["Tom Degeyter", "Facilities Manager, R&D", "Beerse", "Belgium", E, L, 74, "High", "Facilities manager for the R&D labs at Beerse.", "tom-degeyter-3243766a"],
+      ["Liesbeth Mertens", "Operational Lab Manager", "Beerse", "Belgium", E, L, 74, "High", "Operational lab manager at Beerse.", "liesbeth-mertens-989a072b"],
+      ["Bianca Van Leeuwen", "Site Lead, Facility Management, Leiden & Sassenheim", "Leiden", "Netherlands", E, L, 74, "High", "Facility-management lead for the Dutch sites.", "bianca-van-leeuwen-08355812"],
+      ["Simon Tack", "Senior Manager, Sustainability, Manufacturing Science & Technology", "Belgium", "Belgium", E, S, 72, "High", "Works on cutting virgin fossil-based plastic and on design for circularity.", "simontack"],
+      ["Tom Gevers", "Global Senior Director, Laboratory Planning & Vivarium Operations", "Beerse", "Belgium", E, L, 72, "High", "Runs laboratory planning and animal-facility operations, both heavy sharps users.", "tom-gevers-71047097"],
+      ["Rita Costa Basto", "Laboratory Operations Manager", "Leiden", "Netherlands", E, L, 72, "High", "Lab operations manager at Leiden.", "rita-costa-basto-28859258"],
+      ["Paul O'Sullivan", "Environment, Health and Safety Manager", "Cork", "Ireland", U, W, 72, "High", "EHS manager at the Janssen site in Cork.", "paul-o-sullivan-b45459229"],
+      ["Sönke Holm", "EH&S Site Lead, Schaffhausen", "Schaffhausen", "Switzerland", E, W, 72, "High", "EHS site lead at the Swiss syringe and vial filling plant.", "sönke-holm-b13b03122"],
+      ["Erik Wijlhuizen", "Leiden Facility EHS Compliance Lead", "Leiden", "Netherlands", E, W, 70, "High", "EHS compliance lead for the Leiden facilities.", "erik-wijlhuizen-2244a415"],
+      ["Niamh Hunt", "Global Head of Environmental Health, Safety & Sustainability, DePuy Synthes", "Cork", "Ireland", U, W, 70, "High", "Global EHS head for the orthopaedics business, based in Cork since June 2026.", "niamh-hunt-76a6a613"],
+      ["Marguerite L.", "Senior Environmental Compliance Manager, Innovative Medicine", "Cork", "Ireland", U, W, 70, "Medium", "Environmental compliance manager for the pharma business. Surname not public.", "marguerite-l-02b9a42a", "x"],
+      ["Marie Eriksson", "Senior Site Administrator and Office Manager", "Uppsala (J&J Vision plant)", "Sweden", N, L, 68, "High", "Site administration at Uppsala, including EHS administration.", "marie-eriksson-manager"],
+      ["Ive Alenteyns", "EH&S Manager, Occupational Safety", "Geel", "Belgium", E, W, 68, "High", "EHS manager at the Geel chemical production site.", "ive-alenteyns-9a984010b"],
+      ["Els Ducheyne", "Director, Circular Packaging and Devices", "Beerse", "Belgium", E, S, 68, "High", "Leads circular packaging and devices.", "elsducheyne"],
+      ["Sara Pagura", "EHS Director, Small Molecules Platform", "Latina", "Italy", E, W, 68, "High", "EHS director based at the Latina plant.", "sara-pagura-703a86b"],
+      ["Marcus Arknell", "Site Operational Excellence Lead", "Uppsala (J&J Vision plant)", "Sweden", N, L, 66, "High", "Runs improvement projects at the Uppsala plant.", "marcus-arknell-47831814a"],
+      ["Nuria Moreno Bachs", "Sustainability Site Leader", "Limerick", "Ireland", U, S, 66, "High", "Sustainability lead at the Limerick vision-care plant.", "nuriambachs"],
+      ["Tina Curtin", "Facilities Supervisor", "Cork", "Ireland", U, L, 66, "Medium", "Manages soft services for the pharma sites in Ireland; earlier worked in indirect procurement.", "tina-curtin-25950517"],
+      ["Arthur Guerra", "EHS&S Multisite Lead", "Val-de-Reuil", "France", E, W, 66, "High", "EHS lead for the French sites.", "arthur-guerra-63061758"],
+      ["Bernhard M. Hupfer", "EH&S Director, Large Molecules and Advanced Therapy Platforms", "Schaffhausen", "Switzerland", E, W, 66, "High", "EHS director for the biologics platform.", "bernhard-m-hupfer-5364a994"],
+      ["Clodagh Meade", "EMEA Lead, Risk, Quality & Compliance, Engineering & Property Services", "Ireland", "Ireland", U, L, 64, "High", "EHS point of contact for facilities management across EMEA.", "clodagh-meade"],
+      ["Liam Ward", "Category Manager", "Cork", "Ireland", U, P, 64, "Medium", "Procurement contact for the Irish pharma and MedTech sites.", "liam-ward-3789ba335"],
+    ],
+    "Novartis": [
+      ["Róbert Szalai", "Global Category Manager, Facility Management Services & HSE", "Prague", "Czechia", E, P, 86, "High", "Buys facility-management and HSE services globally since June 2023. Waste services and containers fall inside this category.", "róbert-szalai-43aa7396"],
+      ["Emmanuel Oertlé", "Environment and Sustainability Lead, Novartis Campus (HSE Basel)", "Basel", "Switzerland", E, W, 84, "High", "Owns environment and sustainability for the Basel campus, the largest concentration of Novartis labs.", "emmanueloertle"],
+      ["Klaus Teuber", "Category Manager, Lab Supply & Chemicals", "Basel", "Switzerland", E, P, 84, "High", "Buys lab supplies; lab waste containers are bought through this category.", "klaus-teuber-teuber-86586397"],
+      ["Mario Gsaller", "Site HSE Head, Schaftenau", "Schaftenau", "Austria", E, W, 82, "High", "His profile states responsibility for waste management, including the outsourced waste contract, across four Austrian locations.", "mario-gsaller-979203195"],
+      ["Vojtech Urban", "Regional Category Manager, Facility Services, Switzerland, HQ and Germany", "Prague", "Czechia", E, P, 82, "High", "Owns facility-services sourcing and suppliers for Switzerland, the Basel headquarters and Germany since August 2025.", "vojtech-urban-276225a9"],
+      ["Andreas Mathies", "Head of Facility Services, Real Estate & Facility Services Switzerland", "Basel", "Switzerland", E, L, 80, "High", "Runs facility services for the Basel campus and Klybeck site and manages the ISS contract.", "andreas-mathies-1025143a"],
+      ["Ralf Goretzki", "Head of HSE, Rhine Valley", "Stein", "Switzerland", E, W, 78, "High", "HSE head for the Stein sterile-production site and neighbouring sites.", "ralf-goretzki-9b212129"],
+      ["Patrick Boesiger", "Head of Occupational Safety and Dangerous Goods Officer", "Stein", "Switzerland", E, W, 76, "High", "Dangerous-goods officer at Stein; packaging approvals for hazardous waste go through this role.", "boesiger-patrick-3945296b"],
+      ["Sabrina Staub", "Senior Manager, Lab Operations", "Basel", "Switzerland", E, L, 76, "High", "Runs lab operations in Biomedical Research in Basel.", "sabrina-staub-61605744"],
+      ["Thomas Wolf", "Senior Manager, Lab Operations", "Basel", "Switzerland", E, L, 76, "High", "Runs lab operations in Biomedical Research in Basel.", "thomas-wolf-246b699b"],
+      ["Iztok Picinin", "Head of HSE, Basel Biologics; Regional Head of Health and Safety", "Basel", "Switzerland", E, W, 74, "High", "HSE head for biologics in Basel with a regional health and safety remit.", "iztok-picinin-msc-24a9561b5"],
+      ["Colin Phillips", "Site HSE Lead and Cluster Lead, Northern Europe", "Dublin", "Ireland", U, W, 72, "High", "HSE lead for the Northern Europe cluster since September 2025; since August 2026 he also leads an internal AI programme.", "colinphillipsmba"],
+      ["Matej Lipovšek", "Site HSE Head", "Ljubljana", "Slovenia", E, W, 72, "High", "Site HSE head for the Slovenian sites.", "matej-lipovšek-688bb71b5"],
+      ["Céline Bourgailh", "HSE Head", "Huningue", "France", E, W, 72, "High", "HSE head at the Huningue biologics plant since October 2023.", "c-bourgailh-hse"],
+      ["Sabine Hummel", "Facility Lead, Novartis Campus", "Basel", "Switzerland", E, L, 72, "High", "Facility lead for the Basel campus since October 2026.", "sabinehummel"],
+      ["Jürgen Wieland", "Environmental Sustainability Lead, Global Drug Development", "Basel", "Switzerland", E, S, 70, "High", "Leads environmental sustainability in drug development.", "juergen-wieland-novartis"],
+      ["Ana Sarec", "HSE Country Head, Slovenia", "Ljubljana", "Slovenia", E, W, 70, "High", "Country HSE head.", "ana-sarec-643948a5"],
+      ["Richard Kaehny", "Health, Safety and Environment Officer", "Basel", "Switzerland", E, W, 68, "High", "Working-level HSE officer in Basel.", "richard-kaehny-ab57b757"],
+      ["Klaus Hartmann", "Site HSE Manager", "Kundl / Schaftenau", "Austria", E, W, 68, "High", "Site HSE manager in Austria.", "dr-klaus-hartmann-82b15693"],
+      ["Cornelia Gasser", "Associate Director, Oncology Research Operations", "Basel", "Switzerland", E, L, 68, "High", "Runs research operations for oncology labs.", "cornelia-gasser-aa938085"],
+      ["Andre Mueller", "Head of Equipment and Engineering Services, Biomedical Research", "Basel", "Switzerland", E, L, 66, "High", "Leads lab equipment and engineering services for research in Basel.", "andre-mueller-77336b201"],
+      ["Loïc Lonay", "Director of Service Excellence, Biomedical Research", "Basel", "Switzerland", E, L, 66, "High", "Oversees lab service quality in Biomedical Research.", "loiclonay"],
+      ["Ioanna Dikonimou Makri", "Global Head of HSE, Global Drug Development", "Basel", "Switzerland", E, W, 64, "High", "HSE head for the development organisation.", "ioanna-dikonimou-makri-a675211a"],
+      ["Sabino Di Matteo", "Global Head of Real Estate and Facility Services", "Basel", "Switzerland", E, L, 64, "Medium", "Global head of the facilities organisation; senior sponsor. No profile link found.", ""],
+      ["Petra Karlsson", "Business Coordinator", "Kista (Stockholm)", "Sweden", N, P, 60, "Medium", "Oversees procurement processes at the Swedish office. Office only, so volumes are small.", "petra-karlsson-14504a12b"],
+      ["Joanna Gulbrandsen", "Business Support & Operations Manager", "Oslo", "Norway", N, L, 60, "Medium", "Runs office operations for Novartis Norway.", "joanna-gulbrandsen-2061b198"],
+      ["Luis Alfonso Arce", "Senior Manager, HSE Services & Processes", "Basel", "Switzerland", E, W, 60, "High", "HSE services role in Basel.", "luis-alfonso-arce-78a33a29"],
+      ["Andrej Szijjarto", "Sustainable Product Design Lead", "Basel", "Switzerland", E, S, 60, "High", "Leads sustainable product design.", "andrejszijjarto"],
+      ["Boštjan Traven", "Health and Safety Manager", "Mengeš", "Slovenia", E, W, 60, "High", "Health and safety manager at Mengeš.", "boštjan-traven-0468a921"],
+      ["Andrea Ćirlićová", "Global Environmental Sustainability Head (Scope 3) and Supplier Engagement Lead", "Prague", "Czechia", E, S, 58, "High", "Leads supplier engagement on environmental sustainability.", "andreacirlicova"],
+    ],
   };
 
   // Independent web-search cross-check results: name -> {v, note, src, email, phone}
@@ -377,7 +745,8 @@
     "Peter Power": { v: "NOTE", note: "his profile shows EHS Manager at Cork since June 2024; an older Irish EPA licence document names a different EHS lead." },
   };
 
-  // Work emails published in public documents, each checked in the source on 2026-11-20.
+  // Work emails published in public documents, each checked in the source on 2026-11-20 (first seven companies) or 2026-11-26.
+  // Email search for Bayer, Boehringer Ingelheim, Chiesi, Bristol Myers Squibb, Johnson & Johnson and Novartis has not been run yet.
   const emails = {
     "Veronika Scholz": { e: "veronika.scholz@lonza.com", src: "https://pubdb.bfe.admin.ch/de/publication/download/8107", where: "Swiss Federal Office of Energy report, 2015" },
     "Richard Motlíček": { e: "richard.motlicek@lonza.com", src: "https://mpo.gov.cz/ippc/tps/specialni-organicka-chemie/", where: "Czech Ministry of Industry and Trade working-group list" },
@@ -386,8 +755,20 @@
     "Áine Dunleavy": { e: "aine.dunleavy@abbvie.com", src: "https://leap.epa.ie/docs/3a59f1ca-fff5-4b46-a73d-3c9447586642.pdf", where: "Irish EPA licence correspondence, 2023" },
     "Ruaidhri Mohally": { e: "ruaidhri.mohally@abbvie.com", src: "https://epawebapp.epa.ie/licences/lic_eDMS/090151b28060480f.pdf", where: "Irish EPA annual environmental report" },
     "Robert Moore": { e: "robert.moore4@msd.com", src: "https://leap.epa.ie/docs/2ee5f69a-e04b-4d48-a80b-48bd80c7e4ee.pdf", where: "Irish EPA annual environmental report, 2024" },
+    "Nichlas Van Weezel": { e: "nivw@lundbeck.com", src: "https://mst.dk/media/34dlengf/afgoerelse-om-ikke-vvm-pligt.pdf", where: "Danish Environmental Protection Agency decision for the Lumsås site, 2026" },
+    "Camilla Gram Andersson": { e: "cga@lundbeck.com", src: "https://www.kloeverbladet.dk/Foreningen/nyhedbreve%20mm./brev%20til%20naboer.pdf", where: "Lundbeck letter to neighbours, 2012" },
+    "Magnus Lindberg": { e: "magnus.lindberg@pfizer.com", src: "https://vakanser.se/jobb/senior+projektledare+med+projektportfoljansvar/", where: "Pfizer Strängnäs job advert naming him as hiring manager" },
+    "Kristel De Meyer": { e: "kristel.demeyer@pfizer.com", src: "https://bureninfo.be/wp-content/uploads/2025/10/Pfizer-Puurs-CSP-Burenavond-20-Okt-2025.pdf", where: "Pfizer Puurs neighbourhood meeting slides, October 2025" },
+    "Joris De Maeyer": { e: "joris.demaeyer@pfizer.com", src: "https://bureninfo.be/wp-content/uploads/2025/10/Pfizer-Puurs-CSP-Burenavond-20-Okt-2025.pdf", where: "Pfizer Puurs neighbourhood meeting slides, October 2025" },
+    "Andrea Fasano": { e: "andrea.fasano@pfizer.com", src: "https://www.bsigroup.com/en-SE/products-and-services/assessment-and-certification/validation-and-verification/product-directory-details/?license=KM%20819619&productid=148423", where: "BSI certificate directory, contact address for Pfizer's Catania site" },
+    "Barry Dillon": { e: "barry.dillon@pfizer.com", src: "https://members.acsgcipr.org/wp-content/uploads/2022-September-Membership-POC-list.xlsx", where: "ACS Green Chemistry Institute Pharmaceutical Roundtable contact list, 2022" },
+    "Tine Vitved Jensen": { e: "tvit@novozymes.com", src: "https://food.ec.europa.eu/system/files/2016-10/codex_ccfa_47_cl-2014-13-fa_en.pdf", where: "EU food-additives filing, 2014 (old Novozymes address; may no longer work)" },
     "Lisa Ellis": { e: "lisa.a.ellis@gsk.com", src: "https://assets.publishing.service.gov.uk/media/6ab3c161a9c3d267bccced85/list-of-dangerous-goods-safety-advisers.csv", where: "UK government list of dangerous goods safety advisers" },
   };
+
+  // Second-pass re-check of the nine companies added on 25 Nov 2026. Everyone was confirmed as current except the two named here, who could not be found.
+  const recheckPending = new Set(["Brian Schmidt", "Andrea Ćirlićová"]);
+  const firstRound = new Set(["AstraZeneca", "Novo Nordisk", "Sanofi", "GSK", "MSD", "Lonza", "AbbVie"]);
 
   const angles = {
     [W]: "Offer a like-for-like trial of WoodSafe against the current plastic sharps/hazardous-waste container, with the CO2 and fossil-plastic saving per container and the UN/ADR approval documents.",
@@ -415,11 +796,12 @@
         confidence, why: why + (v.note ? " Cross-check: " + v.note : ""), angle: angles[fn],
         linkedin: li ? "https://www.linkedin.com/in/" + li : "",
         email, emailGuess, emailSource: em.src || "", emailWhere: em.where || "", phone: v.phone || "",
+        recheck: firstRound.has(co.name) ? "Confirmed 15 Nov 2026" : recheckPending.has(name) ? "Not confirmed" : "Confirmed 25–26 Nov 2026",
         sources: v.src ? [v.src] : [],
       });
     }
   }
-  window.DATA = { updated: "15 Nov 2026 (every person re-checked)", companies, contacts };
+  window.DATA = { updated: "15 Nov 2026 (first 7 companies) and 25–26 Nov 2026 (9 added companies), every person re-checked", companies, contacts };
 })();
 
 </script>
@@ -427,21 +809,23 @@
 const D = window.DATA || { companies: [], contacts: [], updated: "" };
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const store = JSON.parse(localStorage.getItem("woodsafe-contacts") || "{}");
-const save = () => localStorage.setItem("woodsafe-contacts", JSON.stringify(store));
+// Some viewers (for example the file preview in Teams) block browser storage; the page must still open there.
+let store = {}, canSave = true;
+try { store = JSON.parse(localStorage.getItem("woodsafe-contacts") || "{}"); } catch (e) { canSave = false; }
+const save = () => { if (!canSave) return; try { localStorage.setItem("woodsafe-contacts", JSON.stringify(store)); } catch (e) { canSave = false; } };
 const key = c => c.company + "|" + c.name;
 const STATUSES = ["Not contacted", "Contacted", "Replied", "Meeting booked", "Not relevant"];
 const isDone = c => ["Contacted", "Replied", "Meeting booked", "Not relevant"].includes((store[key(c)] || {}).status);
 const open = new Set();
 let current = "All";
 
-$("#sub").textContent = `Data collected ${D.updated} · status and notes are saved in this browser only`;
+$("#sub").textContent = `Data collected ${D.updated} · ` + (canSave ? "status and notes are saved in this browser only" : "this viewer cannot save status and notes; open the file in a browser to keep them");
 const uniq = f => [...new Set(D.contacts.map(f).filter(Boolean))].sort();
 uniq(c => c.fn).forEach(v => $("#fn").insertAdjacentHTML("beforeend", `<option>${esc(v)}</option>`));
 uniq(c => c.region).forEach(v => $("#region").insertAdjacentHTML("beforeend", `<option>${esc(v)}</option>`));
 
 function tabs() {
-  $("#tabs").innerHTML = ["All", ...D.companies.map(c => c.name)].map(n => {
+  $("#tabs").innerHTML = ["All", ...D.companies.map(c => c.name).sort((a, b) => a.localeCompare(b))].map(n => {
     const count = n === "All" ? D.contacts.length : D.contacts.filter(c => c.company === n).length;
     return `<button class="tab ${n === current ? "on" : ""}" data-n="${esc(n)}">${esc(n)}<span class="n">${count}</span></button>`;
   }).join("");
@@ -502,6 +886,7 @@ function render() {
       ${g("Location", esc([c.site, c.country].filter(Boolean).join(", ")) + " · " + esc(c.region))}
       ${g("Confidence", esc(c.confidence))}
       ${g("Cross-check", srcs)}
+      ${g("Re-check", esc(c.recheck || ""))}
       <div class="k m-only">Status</div><div class="m-only"><select data-k="${esc(k)}" data-f="status" aria-label="Status" style="font:inherit;font-size:13px;height:30px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)">${STATUSES.map(o => `<option ${s.status === o ? "selected" : ""}>${o}</option>`).join("")}</select></div>
       <div class="k">Your notes</div><div class="notes"><input data-k="${esc(k)}" data-f="note" placeholder="Add a note" value="${esc(s.note || "")}"></div>
     </div></td></tr>`;
