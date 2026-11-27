@@ -19,30 +19,48 @@
   * { box-sizing: border-box; }
   body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--ink); }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-  header .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 22px; padding-bottom: 6px; flex-wrap: wrap; }
+  header .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; padding-top: 22px; padding-bottom: 6px; flex-wrap: wrap; }
   h1 { font-size: 18px; font-weight: 650; margin: 0; letter-spacing: -.01em; }
   .sub { color: var(--muted); font-size: 12.5px; }
   .sticky { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .views { display: flex; gap: 6px; padding-top: 10px; flex-wrap: wrap; }
+  .views:empty { display: none; }
+  .view { border: 1px solid var(--line); background: var(--bg); color: var(--muted); padding: 5px 12px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 550; white-space: nowrap; }
+  .view:hover { color: var(--ink); }
+  .view.on { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .view .n { font-size: 12px; margin-left: 5px; opacity: .8; font-variant-numeric: tabular-nums; }
   .tabs { display: flex; flex-wrap: wrap; gap: 0 20px; padding-top: 8px; }
   @media (max-width: 720px) { .tabs { flex-wrap: nowrap; overflow-x: auto; } }
   .tab { border: 0; background: none; color: var(--muted); padding: 8px 0 9px; cursor: pointer; font: inherit; font-weight: 500; white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; }
   .tab:hover { color: var(--ink); }
   .tab .n { font-size: 12px; margin-left: 5px; opacity: .7; font-variant-numeric: tabular-nums; }
   .tab.on { color: var(--ink); border-bottom-color: var(--accent); }
+  body.amb .tabs { display: none; }
+  body.amb .sticky .wrap { padding-bottom: 10px; }
   .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 14px 0; }
   .bar input[type=search], .bar select, button.plain, td select, .notes input { font: inherit; font-size: 13px; height: 32px; padding: 0 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
-  .bar input[type=search] { flex: 1 1 260px; min-width: 180px; }
-  :is(input, select, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-  button.plain { cursor: pointer; }
+  .bar input[type=search] { flex: 1 1 240px; min-width: 180px; }
+  .bar select { max-width: 100%; }
+  :is(input, select, button, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  button.plain { cursor: pointer; white-space: nowrap; }
   button.plain:hover { background: var(--alt); }
-  .bar label { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; margin-left: 4px; }
-  .bar .count { margin-left: auto; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .checks { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin-left: 4px; }
+  .checks label { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; white-space: nowrap; cursor: pointer; }
+  .right { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+  .count { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .g-only { display: none !important; }
+  body.amb label.g-only { display: flex !important; }
+  body.amb select.g-only { display: inline-block !important; }
   input[type=checkbox] { accent-color: var(--accent); }
+  #chips:not(:empty) { margin: -4px 0 12px; }
+  .chip { font: inherit; font-size: 13px; border: 1px solid var(--accent); color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
   .company { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 16px; background: var(--alt); }
   .company summary { cursor: pointer; padding: 10px 14px; font-weight: 600; }
   .company dl { display: grid; grid-template-columns: 150px 1fr; gap: 6px 16px; margin: 0; padding: 2px 14px 14px; font-size: 13px; }
   .company dt { color: var(--muted); }
   .company dd { margin: 0; max-width: 90ch; }
+  .company .caveat { grid-column: 1 / -1; color: var(--muted); font-size: 12.5px; margin-top: 4px; max-width: 100ch; }
+  #list { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; }
   th { text-align: left; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
   td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -52,58 +70,72 @@
   tr.row.done .name { font-weight: 500; }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .m-only { display: none; }
+  @media (min-width: 561px) { .c-contact { white-space: nowrap; } }
   td.pos { color: var(--muted); width: 36px; }
-  .name { font-weight: 600; }
-  .title { color: var(--muted); font-size: 13px; }
+  button.name { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: left; display: flex; align-items: baseline; border-radius: 3px; overflow-wrap: anywhere; }
+  .title { color: var(--muted); font-size: 13px; padding-left: 22px; }
+  .unknown { font-style: italic; }
+  .hq { color: var(--muted); font-size: 11.5px; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-left: 4px; white-space: nowrap; }
   .tier { display: inline-block; min-width: 20px; text-align: center; font-size: 11.5px; font-weight: 700; border-radius: 4px; padding: 1px 5px; margin-left: 6px; border: 1px solid var(--line); color: var(--muted); }
   .tier.A { background: var(--accent); border-color: var(--accent); color: var(--bg); }
   .tier.B { border-color: var(--accent); color: var(--accent); }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
   td select { height: 28px; font-size: 12.5px; }
-  .chev { color: var(--muted); width: 22px; text-align: center; transition: transform .12s; display: inline-block; }
+  .chev { color: var(--muted); flex: 0 0 22px; text-align: center; transition: transform .12s; display: inline-block; font-weight: 400; }
   tr.open .chev { transform: rotate(90deg); }
+  @media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
   tr.detail td { background: var(--alt); padding: 4px 10px 16px 56px; }
-  .grid { display: grid; grid-template-columns: 130px 1fr; gap: 7px 16px; max-width: 900px; font-size: 13.5px; }
+  .grid { display: grid; grid-template-columns: 140px 1fr; gap: 7px 16px; max-width: 900px; font-size: 13.5px; }
   .grid .k { color: var(--muted); }
-  .guess { color: var(--warn); background: var(--warn-soft); font-size: 11.5px; padding: 1px 6px; border-radius: 4px; margin-left: 6px; }
+  .grid > div { overflow-wrap: anywhere; }
+  .guess { color: var(--warn); background: var(--warn-soft); font-size: 11.5px; padding: 1px 6px; border-radius: 4px; margin-left: 6px; white-space: nowrap; }
   .notes input { width: 100%; max-width: 520px; }
+  .more { text-align: center; padding: 18px 0 4px; }
   .empty { color: var(--muted); padding: 40px 0; text-align: center; }
   .foot { color: var(--muted); font-size: 12px; padding: 18px 0 50px; max-width: 100ch; }
   @media (max-width: 860px) { .c-fn, .c-loc { display: none; } }
   @media (max-width: 560px) {
-    .wrap { padding: 0 12px; } .c-status, td.pos, th.pos { display: none; } .m-only { display: block; }
+    .wrap { padding: 0 12px; } .c-status, .c-co, td.pos, th.pos { display: none; } .m-only { display: block; }
+    td, th { padding-left: 6px; padding-right: 6px; }
     tr.detail td { padding-left: 10px; } .grid, .company dl { grid-template-columns: 1fr; gap: 1px; } .grid .k, .company dt { margin-top: 8px; }
+    .right { margin-left: 0; width: 100%; justify-content: space-between; } .checks { margin-left: 0; }
   }
 </style>
 </head>
 <body>
 <noscript><p style="padding:24px;font:15px system-ui">This list needs scripts to display. Download the file and open it in a web browser.</p></noscript>
 <header><div class="wrap">
-  <h1>WoodSafe – Key individuals</h1>
+  <h1 id="h1">WoodSafe – Key individuals</h1>
   <div class="sub" id="sub"></div>
 </div></header>
 <div class="sticky"><div class="wrap">
+  <div class="views" id="views"></div>
   <div class="tabs" id="tabs"></div>
 </div></div>
 <main><div class="wrap">
   <div class="bar">
-    <input type="search" id="q" placeholder="Search name, title or site">
-    <select id="fn" aria-label="Function"><option value="">All functions</option></select>
-    <select id="region" aria-label="Region"><option value="">All regions</option></select>
-    <select id="tier" aria-label="Tier"><option value="">All tiers</option><option value="A">Tier A</option><option value="B">Tier B</option><option value="C">Tier C</option></select>
-    <label><input type="checkbox" id="hideDone"> Hide contacted</label>
-    <span class="count" id="count"></span>
-    <button class="plain" id="csv">Export CSV</button>
+    <input type="search" id="q" aria-label="Search" placeholder="Search name, title or site">
+    <select id="fn" aria-label="Function"></select>
+    <select id="region" aria-label="Region"></select>
+    <select id="tier" aria-label="Tier"><option value="">All tiers</option><option value="A">Tier A: contact first</option><option value="B">Tier B: secondary route</option><option value="C">Tier C: fallback or referral</option></select>
+    <select id="orgType" class="g-only" aria-label="Organisation type"></select>
+    <div class="checks">
+      <label class="g-only"><input type="checkbox" id="hasTitle"> Has a job title</label>
+      <label class="g-only"><input type="checkbox" id="customer"> Existing customer</label>
+      <label><input type="checkbox" id="hideDone"> Hide contacted</label>
+    </div>
+    <div class="right"><span class="count" id="count" aria-live="polite"></span><button class="plain" id="csv">Export CSV</button></div>
   </div>
+  <div id="chips"></div>
   <div id="company"></div>
   <div id="list"></div>
-  <p class="foot">Ranked by score (0–100): role fit for sharps and hazardous-waste containers, site relevance, buying influence, and confidence that the person is still in the role. Tier A = contact first, B = secondary route, C = fallback or referral. Click a row for the reasoning, opening angle and contact details. An email is listed only where the address is published next to the person's name in a public document; the source is linked.</p>
+  <p class="foot" id="foot">Ranked by score (0–100): role fit for sharps and hazardous-waste containers, site relevance, buying influence, and confidence that the person is still in the role. The score is a reasoned judgement, not a measured result: it has not been tested against who actually bought. Tier A = contact first, B = secondary route, C = fallback or referral. Click a row for the reasoning, opening angle and contact details. An email is listed only where the address is published next to the person's name in a public document; the source is linked.</p>
 </div></main>
 <script>
 // WoodSafe key individuals. Collected 2026-11-15 via Perplexity (public LinkedIn/web data). Every person re-checked the same day against their public profile; leavers removed, changed details corrected.
 // Row: [name, title, site, country, region, function, score, confidence, why, linkedinSlug, flags]
-// flags: "x" = no email guess (contractor, initial-only name, or uncertain employer)
+// flags: "x" = the company email format probably does not fit this person (contractor, initial-only name, separate business unit, or uncertain employer). Shown as a note in the row detail.
 (function () {
   const N = "Nordics", U = "UK & Ireland", E = "Continental Europe", G = "Global";
   const W = "EHS & Waste", S = "Sustainability", P = "Procurement", L = "Lab & Facilities";
@@ -120,7 +152,7 @@
       fit: "Circular for Zero strategy: zero production waste to landfill by 2030 and 30% lower plastic footprint per patient by 2033. A fossil-free sharps container fits that story directly.",
       waste: "Novo Nordisk has its own Waste Operations team in Bagsværd. ISS delivers facilities services at Danish sites. The hazardous/sharps waste contractor is not public.",
       entry: "The Waste Operations manager in Bagsværd is the single best contact. Back it with the Circular for Zero team and Laboratory Sourcing.",
-      phone: "+45 4444 8888 (Bagsværd HQ). Email addresses use employee initials (for example xxxx@novonordisk.com), so they cannot be guessed from names." },
+      phone: "+45 4444 8888 (Bagsværd HQ)", emailNote: "Email addresses use employee initials (for example xxxx@novonordisk.com), so they cannot be guessed from names." },
     { name: "Sanofi", domain: "sanofi.com", pattern: "firstname.lastname@sanofi.com",
       sites: "France (Vitry-sur-Seine, Marcy-l'Étoile, Val-de-Reuil, Le Trait), Frankfurt (DE), Geel (BE), Waterford (IE), Anagni (IT), Budapest (HU). Nordics are commercial offices only.",
       fit: "Planet Care programme: 30% lower waste-impact index by 2030, eco-design and circular-economy teams, and a My Green Lab programme across R&D sites.",
@@ -156,7 +188,7 @@
       fit: "Target of zero waste to landfill by 2030 and three circular-packaging projects by 2030 that cut virgin plastic. A biosolutions company with many microbiology and enzyme labs, so the story of replacing fossil plastic with a bio-based material lands naturally.",
       waste: "Facility services (cleaning, waste handling, maintenance) are outsourced, but the providers and the hazardous-waste contractor are not public.",
       entry: "The facility-management buyer (Stefanie Meß) and the research and laboratory category lead (Outi-Kristiina Kuntola), together with the environmental operations head in Kalundborg.",
-      phone: "+45 44 46 00 00 (Bagsværd and Lyngby) · +45 45 74 74 74 (Hørsholm). Email addresses use short initials (for example xxxx@novonesis.com), so they cannot be guessed from names." },
+      phone: "+45 44 46 00 00 (Bagsværd and Lyngby) · +45 45 74 74 74 (Hørsholm)", emailNote: "Email addresses use short initials (for example xxxx@novonesis.com), so they cannot be guessed from names." },
     { name: "Lundbeck", domain: "lundbeck.com", pattern: "",
       sites: "Valby, Copenhagen (HQ, R&D centre and production); Lumsås (chemical production, DK); Padova (IT); Valbonne, Sophia Antipolis (FR)",
       fit: "Already sorts hard and soft plastic waste for recycling and reuses plastic drums in Lumsås. Targets 70% recycling of general waste at all sites and lower packaging emissions, so a bio-based container fits work already under way.",
@@ -168,7 +200,7 @@
       fit: "No group-wide plastic target; each manufacturing site sets its own waste-reduction and circularity targets. That makes the site sustainability and EHS leads the people who can decide, and gives them a concrete measure to report.",
       waste: "Ringaskiddy handles all waste, including laboratory waste and sharps, through a total-waste-management contract with an unnamed broker. ISS runs facility services at Puurs. Contractors at Strängnäs and Sandwich are not public.",
       entry: "Start at Strängnäs: the Engineering and EHS director, the HSE coordinator and the site sustainability manager. In parallel, the procurement specialist in Freiburg who runs EU waste-management sourcing projects.",
-      phone: "Pfizer AB Sweden +46 8 550 520 00" },
+      phone: "Pfizer AB Sweden +46 8 550 520 00 (from memory, not verified: check before calling)" },
     { name: "Bayer", domain: "bayer.com", pattern: "firstname.lastname@bayer.com",
       sites: "Turku (FI, pharma production, the main Nordic plant); Berlin, Wuppertal, Bergkamen, Leverkusen (DE); Basel area (CH); Garbagnate (IT). Nordic offices in Espoo, Stockholm, Copenhagen and Oslo.",
       fit: "No formal group waste or plastic target, but every production site must keep its own waste plan and targets, and the Pharmaceuticals division runs an ecological sustainability programme with a dedicated waste and water lead.",
@@ -198,7 +230,7 @@
       fit: "States a goal to cut landfill waste and advance circular solutions, is a member of the Healthcare Plastics Recycling Council, and has sustainability staff working specifically on reducing fossil-based plastic.",
       waste: "Facilities are run by J&J's own Engineering & Property Services organisation with local contractors; the waste contractors are not public. Procurement has an EMEA lead for facility soft services.",
       entry: "Uppsala first: the EHS&S manager and the facility manager. Then the EMEA facilities procurement lead and the environmental lead for Beerse.",
-      phone: "Not published per site. Email addresses use the its.jnj.com domain with an internal ID format, so they cannot be guessed from names." },
+      phone: "Not published per site", emailNote: "Email addresses use the its.jnj.com domain with an internal ID format, so they cannot be guessed from names." },
     { name: "Novartis", domain: "novartis.com", pattern: "firstname.lastname@novartis.com",
       sites: "Basel (HQ, campus and research), Stein, Schweizerhalle (CH); Schaftenau, Kundl (AT); Ljubljana, Mengeš (SI); Huningue (FR). Nordic offices in Kista, Copenhagen, Oslo and Espoo. Sandoz is a separate company and not included.",
       fit: "Target to cut waste sent for disposal by 30% by 2030. Nearly all technical R&D labs are My Green Lab certified, which scores lab plastic and waste choices. The 'plastic neutral' goal was retired, but plastic reduction through reuse and better design continues.",
@@ -382,7 +414,7 @@
       ["Carine Rémond", "Associate Director, Indirect Procurement Transformation Program Lead", "Colmar", "France", E, P, 66, "High", "Indirect procurement covering facility management, labs and sustainability initiatives.", "carine-r%C3%A9mond-737591156"],
       ["Dina Elzoairy", "Operational Buyer", "Slough", "United Kingdom", U, P, 64, "High", "Places orders for lab consumables and lab services.", "dina-elzoairy-44526225"],
       ["Bodo Ortmann", "MSAT & EHS Manager", "Cologne", "Germany", E, W, 66, "High", "EHS manager at the Cologne bioscience site.", "bodo-ortmann-715a8a3"],
-      ["Richard Motlíček", "EHS Manager (also QA Manager)", "Kouřim", "Czech Republic", E, W, 64, "High", "EHS manager at the Kouřim site.", "richard-motl%C3%AD%C4%8Dek-536443101"],
+      ["Richard Motlíček", "EHS Manager (also QA Manager)", "Kouřim", "Czechia", E, W, 64, "High", "EHS manager at the Kouřim site.", "richard-motl%C3%AD%C4%8Dek-536443101"],
       ["Mark McLoughlin", "EHS Manager", "Ireland (previously Visp)", "Ireland", U, W, 60, "High", "EHS manager, now listed in Ireland since June 2025; earlier an EHS engineer at Visp.", "mark-mcloughlin-a8577840"],
       ["Morgan Artusse", "Associate Director, Global EHS", "Basel", "Switzerland", E, W, 64, "High", "Global EHS team.", "morganartusse"],
       ["Thomas Grötsch", "Senior Director, Quality Control", "Visp", "Switzerland", E, L, 62, "High", "Leads five biologics testing departments; large lab user group.", "thomas-gr%C3%B6tsch-0b297367"],
@@ -789,13 +821,13 @@
       if (v.v === "CONTRADICTED") { confidence = "Low"; score = Math.max(20, score - 30); }
       const parts = name.split(" ");
       const em = emails[name] || {};
-      let email = em.e || "", emailGuess = false;
+      const email = em.e || "";
       contacts.push({
         company: co.name, name, title, site, country, region, fn, score,
         tier: score >= 75 ? "A" : score >= 60 ? "B" : "C",
         confidence, why: why + (v.note ? " Cross-check: " + v.note : ""), angle: angles[fn],
         linkedin: li ? "https://www.linkedin.com/in/" + li : "",
-        email, emailGuess, emailSource: em.src || "", emailWhere: em.where || "", phone: v.phone || "",
+        email, emailSource: em.src || "", emailWhere: em.where || "", phone: v.phone || "", flag: flag || "",
         recheck: firstRound.has(co.name) ? "Confirmed 15 Nov 2026" : recheckPending.has(name) ? "Not confirmed" : "Confirmed 25–26 Nov 2026",
         sources: v.src ? [v.src] : [],
       });
@@ -807,22 +839,60 @@
 </script>
 <script>
 const D = window.DATA || { companies: [], contacts: [], updated: "" };
+// Optional second list, shown only when its separate data file is loaded; every text about it lives in that file.
+const A = window.AMBASSADORS || null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const url = u => /^https?:\/\//i.test(u || "") ? esc(u) : "#";
+const num = n => n.toLocaleString("en-GB");
 // Some viewers (for example the file preview in Teams) block browser storage; the page must still open there.
 let store = {}, canSave = true;
 try { store = JSON.parse(localStorage.getItem("woodsafe-contacts") || "{}"); } catch (e) { canSave = false; }
 const save = () => { if (!canSave) return; try { localStorage.setItem("woodsafe-contacts", JSON.stringify(store)); } catch (e) { canSave = false; } };
-const key = c => c.company + "|" + c.name;
+const key = c => c.k || c.company + "|" + c.name;
 const STATUSES = ["Not contacted", "Contacted", "Replied", "Meeting booked", "Not relevant"];
 const isDone = c => ["Contacted", "Replied", "Meeting booked", "Not relevant"].includes((store[key(c)] || {}).status);
+const TIER_HINT = { A: "Tier A: contact first", B: "Tier B: secondary route", C: "Tier C: fallback or referral" };
+const SAVED = canSave ? "status and notes are saved in this browser only" : "this viewer cannot save status and notes; open the file in a browser to keep them";
+const STEP = 200, EUROPE_ALL = "Europe (all)", EUROPE = new Set(["Nordics", "UK & Ireland", "Continental Europe"]);
+const REGION = { N: "Nordics", U: "UK & Ireland", E: "Continental Europe", A: "North America", P: "Asia-Pacific", X: "Rest of world" };
 const open = new Set();
-let current = "All";
+let current = "All", view = "key", limit = STEP, orgOnly = "", boxFor = null;
 
-$("#sub").textContent = `Data collected ${D.updated} · ` + (canSave ? "status and notes are saved in this browser only" : "this viewer cannot save status and notes; open the file in a browser to keep them");
-const uniq = f => [...new Set(D.contacts.map(f).filter(Boolean))].sort();
-uniq(c => c.fn).forEach(v => $("#fn").insertAdjacentHTML("beforeend", `<option>${esc(v)}</option>`));
-uniq(c => c.region).forEach(v => $("#region").insertAdjacentHTML("beforeend", `<option>${esc(v)}</option>`));
+const keyAngle = {}; D.contacts.forEach(c => keyAngle[c.fn] ??= c.angle);
+const keyCompanies = new Set(D.companies.map(c => c.name));
+const G = !A ? [] : A.people.map(p => {
+  const [email, name, title, org, site, country, rg, f, score, confidence, why, linkedin, flag, hasTitle, inKey, unit, phone, source, parts, hq, dup] = p;
+  const [parent, orgType, what, of, ofWhy, programme, customer, n, programmeSource] = A.orgs[org] || [];
+  const fn = A.functions[f];
+  return {
+    g: true, k: "GLA|" + email, company: org, name: name || email, title, site, country, region: REGION[rg], fn, score,
+    tier: score >= 75 ? "A" : score >= 60 ? "B" : "C", confidence, why, angle: keyAngle[fn] || A.text.angles[fn], linkedin, email, phone,
+    flag, hasTitle: !!hasTitle, inKey: !!inKey, unit, source, parts, hqOnly: !!hq, dup, parent, orgType, what, of, ofWhy, programme, programmeSource,
+    customer: !!customer, n, keyTab: keyCompanies.has(org) ? org : keyCompanies.has(parent) ? parent : "",
+  };
+});
+const src = () => view === "amb" ? G : D.contacts;
+const uniq = f => [...new Set(src().map(f).filter(Boolean))].sort();
+const fill = (id, first, vals) => { $(id).innerHTML = `<option value="">${first}</option>` + vals.map(v => `<option>${esc(v)}</option>`).join(""); };
+
+function setView(v) {
+  view = v; current = "All"; limit = STEP; orgOnly = ""; open.clear();
+  const amb = v === "amb", has = new Set(src().map(c => c.region));
+  document.body.classList.toggle("amb", amb);
+  fill("#fn", "All functions", amb ? Object.values(A.functions) : uniq(c => c.fn));
+  fill("#region", "All regions", amb ? [EUROPE_ALL, ...Object.values(REGION).filter(r => has.has(r))] : uniq(c => c.region));
+  if (amb) fill("#orgType", "All organisation types", uniq(c => c.orgType));
+  $("#tier").value = ""; $("#hasTitle").checked = false; $("#customer").checked = false;
+  $("#q").placeholder = amb ? "Search name, title, organisation or email" : "Search name, title or site";
+  $("#h1").textContent = "WoodSafe – " + (amb ? A.text.label : "Key individuals");
+  $("#sub").textContent = (amb ? A.text.sub : `Data collected ${D.updated}`) + " · " + SAVED;
+  $("#foot").hidden = amb;
+  if (A) $("#views").innerHTML = [["key", "Key individuals", D.contacts.length], ["amb", A.text.label, G.length]].map(([id, label, n]) =>
+    `<button class="view ${id === v ? "on" : ""}" data-v="${id}" aria-pressed="${id === v}">${esc(label)}<span class="n">${num(n)}</span></button>`).join("");
+  tabs(); render(); window.scrollTo(0, 0);
+}
+$("#views").addEventListener("click", e => { const b = e.target.closest(".view"); if (b && b.dataset.v !== view) setView(b.dataset.v); });
 
 function tabs() {
   $("#tabs").innerHTML = ["All", ...D.companies.map(c => c.name).sort((a, b) => a.localeCompare(b))].map(n => {
@@ -834,91 +904,134 @@ $("#tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); 
 
 function filtered() {
   const q = $("#q").value.trim().toLowerCase(), fn = $("#fn").value, rg = $("#region").value, tr = $("#tier").value, hd = $("#hideDone").checked;
-  return D.contacts.filter(c =>
-    (current === "All" || c.company === current) &&
-    (!fn || c.fn === fn) && (!rg || c.region === rg) && (!tr || c.tier === tr) && (!hd || !isDone(c)) &&
-    (!q || [c.name, c.title, c.site, c.country, c.company, c.why].join(" ").toLowerCase().includes(q))
+  const amb = view === "amb", ot = $("#orgType").value, ht = $("#hasTitle").checked, cu = $("#customer").checked;
+  const hay = c => c._h ??= [c.name, c.title, c.site, c.country, c.company, c.g ? [c.email, c.parent, c.unit].join(" ") : c.why].join(" ").toLowerCase();
+  return src().filter(c =>
+    (amb || current === "All" || c.company === current) &&
+    (!fn || c.fn === fn) && (!rg || (rg === EUROPE_ALL ? EUROPE.has(c.region) : c.region === rg)) && (!tr || c.tier === tr) && (!hd || !isDone(c)) &&
+    (!amb || ((!ot || c.orgType === ot) && (!ht || c.hasTitle) && (!cu || c.customer) && (!orgOnly || c.company === orgOnly))) &&
+    (!q || hay(c).includes(q))
   ).sort((a, b) => b.score - a.score);
 }
 
-function companyBox() {
+// The box above the list: the company on a company tab, or what the second list is. Rebuilt only when its subject changes,
+// so that closing it is not undone by the next search keystroke.
+function infoBox() {
+  const subject = view + "|" + current;
+  if (subject === boxFor) return;
+  boxFor = subject;
+  const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
+  if (view === "amb") {
+    const t = { A: 0, B: 0, C: 0 }; G.forEach(c => t[c.tier]++);
+    $("#company").innerHTML = `<details class="company"><summary>About this list</summary><dl>
+      ${A.text.about.map(([k, v]) => row(esc(k), esc(v))).join("")}
+      ${row("In numbers", `Tier A ${num(t.A)} · Tier B ${num(t.B)} · Tier C ${num(t.C)} · with a job title ${num(G.filter(c => c.hasTitle).length)} · in Europe ${num(G.filter(c => EUROPE.has(c.region)).length)}`)}
+    </dl></details>`;
+    return;
+  }
   const c = D.companies.find(x => x.name === current);
   if (!c) { $("#company").innerHTML = ""; return; }
-  const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
   $("#company").innerHTML = `<details class="company" open><summary>About ${esc(c.name)}</summary><dl>
     ${row("Best way in", esc(c.entry))}
     ${row("Why WoodSafe fits", esc(c.fit))}
     ${row("Waste set-up today", esc(c.waste))}
     ${row("Key sites", esc(c.sites))}
-    ${row("Email format", c.pattern ? esc(c.pattern) + '<span class="guess">unconfirmed</span>' : "")}
+    ${row("Email format", c.pattern ? esc(c.pattern) + '<span class="guess">unconfirmed</span>' : esc(c.emailNote))}
     ${row("Switchboard", esc(c.phone))}
+    <div class="caveat">Background from one web search per company in November 2026; the claims were not checked one by one. "Best way in" is a judgement based on the scores below.</div>
   </dl></details>`;
 }
 
 function render() {
-  companyBox();
-  const rows = filtered(), all = current === "All";
-  $("#count").textContent = `${rows.length} ${rows.length === 1 ? "person" : "people"}`;
+  infoBox();
+  $("#chips").innerHTML = orgOnly ? `<button class="chip" id="clearOrg" title="Show all organisations again">Organisation: ${esc(orgOnly)} ✕</button>` : "";
+  const total = filtered(), amb = view === "amb", all = amb || current === "All";
+  const rows = amb ? total.slice(0, limit) : total;  // the second list is too long to draw at once
+  const done = total.filter(isDone).length;
+  $("#count").textContent = `${num(total.length)} ${total.length === 1 ? "person" : "people"}` + (done ? ` · ${num(done)} with a status set` : "");
   if (!rows.length) { $("#list").innerHTML = `<div class="empty">No contacts match these filters.</div>`; return; }
   const span = all ? 8 : 7;
+  const place = c => esc([c.site, c.country].filter(Boolean).join(", "));
   $("#list").innerHTML = `<table><thead><tr>
-    <th class="pos num">#</th><th>Name and role</th>${all ? "<th>Company</th>" : ""}<th class="c-loc">Location</th><th class="c-fn">Function</th><th class="num">Score</th><th>Contact</th><th class="c-status">Status</th>
+    <th class="pos num">#</th><th>Name and role</th>${all ? `<th class="c-co">${amb ? "Organisation" : "Company"}</th>` : ""}<th class="c-loc">Location</th><th class="c-fn">Function</th><th class="num">Score</th><th>Contact</th><th class="c-status">Status</th>
   </tr></thead><tbody>` + rows.map((c, i) => {
     const k = key(c), s = store[k] || {}, isOpen = open.has(k);
+    const contact = [c.linkedin ? `<a href="${url(c.linkedin)}" target="_blank" rel="noopener">Profile</a>` : "", c.email ? `<a href="mailto:${esc(c.email)}" title="${esc(c.email)}">Email</a>` : ""].filter(Boolean).join(" · ") || "–";
+    const status = `<select data-k="${esc(k)}" data-f="status" aria-label="Status">${STATUSES.map(o => `<option ${s.status === o ? "selected" : ""}>${o}</option>`).join("")}</select>`;
     const main = `<tr class="row ${isOpen ? "open" : ""} ${isDone(c) ? "done" : ""}" data-k="${esc(k)}">
       <td class="pos num">${i + 1}</td>
-      <td><span class="chev">›</span><span class="name">${esc(c.name)}</span><div class="title" style="padding-left:22px">${esc(c.title)}</div></td>
-      ${all ? `<td>${esc(c.company)}</td>` : ""}
-      <td class="c-loc">${esc([c.site, c.country].filter(Boolean).join(", "))}</td>
+      <td><button class="name" aria-expanded="${isOpen}"><span class="chev">›</span><span>${esc(c.name)}</span></button><div class="title">${c.g && !c.title ? '<span class="unknown">Job title not known</span>' : esc(c.title)}</div>${all ? `<div class="title m-only">${esc(c.company)}</div>` : ""}</td>
+      ${all ? `<td class="c-co">${esc(c.company)}</td>` : ""}
+      <td class="c-loc">${place(c)}${c.hqOnly ? '<span class="hq" title="This is the country of the organisation\'s headquarters. Where the person sits is not known.">HQ</span>' : ""}</td>
       <td class="c-fn">${esc(c.fn)}</td>
-      <td class="num">${c.score}<span class="tier ${esc(c.tier)}" title="Tier ${esc(c.tier)}">${esc(c.tier)}</span></td>
-      <td>${c.linkedin ? `<a href="${esc(c.linkedin)}" target="_blank" rel="noopener">Profile</a>` : "–"}${c.email ? ` · <a href="mailto:${esc(c.email)}" title="${esc(c.email)}">Email</a>` : ""}</td>
-      <td class="c-status"><select data-k="${esc(k)}" data-f="status" aria-label="Status">${STATUSES.map(o => `<option ${s.status === o ? "selected" : ""}>${o}</option>`).join("")}</select></td>
+      <td class="num">${c.score}<span class="tier ${esc(c.tier)}" title="${TIER_HINT[c.tier]}">${esc(c.tier)}</span></td>
+      <td class="c-contact">${contact}</td>
+      <td class="c-status">${status}</td>
     </tr>`;
     if (!isOpen) return main;
     const g = (label, v) => v ? `<div class="k">${label}</div><div>${v}</div>` : "";
-    const srcs = (c.sources || []).map((u, j) => `<a href="${esc(u)}" target="_blank" rel="noopener">Source ${j + 1}</a>`).join(", ");
+    const srcs = (c.sources || []).map((u, j) => `<a href="${url(u)}" target="_blank" rel="noopener">Source ${j + 1}</a>`).join(", ");
+    const p = c.parts;
     return main + `<tr class="detail"><td colspan="${span}"><div class="grid">
       ${g("Why this person", esc(c.why))}
+      ${p ? g("Score parts", `Role fit ${p[0]} of 40 · Site ${p[1]} of 25 · Buying influence ${p[2]} of 20 · Confidence ${p[3]} of 15` + (p[4] ? ` · Opportunity Finder account +${p[4]}` : "") + (p[5] ? ` · capped at ${c.score} because ${esc(A.text.capNotes[p[5]])}` : "")) : ""}
       ${g("Opening angle", esc(c.angle))}
-      ${g("Email", c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a> · published in <a href="${esc(c.emailSource)}" target="_blank" rel="noopener">${esc(c.emailWhere)}</a>` : "")}
+      ${g("Email", !c.email ? "" : `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a> · ` + (c.g ? esc(A.text.emailNote) : `published in <a href="${url(c.emailSource)}" target="_blank" rel="noopener">${esc(c.emailWhere)}</a>`))}
+      ${!c.g && c.flag && !c.email ? g("Email format", "The company's usual email format probably does not fit this person (contractor, shortened name or separate business unit).") : ""}
       ${g("Phone", esc(c.phone))}
-      ${g("Location", esc([c.site, c.country].filter(Boolean).join(", ")) + " · " + esc(c.region))}
-      ${g("Confidence", esc(c.confidence))}
+      ${g("Location", place(c) + (c.hqOnly ? " (the organisation's headquarters; where the person sits is not known)" : "") + " · " + esc(c.region))}
+      ${c.g ? g("Organisation", esc([c.what, c.orgType, c.parent && c.parent !== c.company ? "part of " + c.parent : ""].filter(Boolean).join(" · ")) + (c.customer ? ' · <strong>existing customer</strong>' : "") + (c.n > 1 && orgOnly !== c.company ? ` · <a href="#" data-org="${esc(c.company)}">Show all ${num(c.n)} people here</a>` : "")) : ""}
+      ${c.g ? g("Unit", esc(c.unit)) : ""}
+      ${c.g ? g("Green-lab programme", c.programmeSource ? `<a href="${url(c.programmeSource)}" target="_blank" rel="noopener">${esc(c.programme)}</a>` : esc(c.programme)) : ""}
+      ${c.g ? g("Opportunity Finder", esc([c.of, c.ofWhy].filter(Boolean).join(": "))) : ""}
+      ${g("Confidence", esc(c.confidence) + (c.g && c.flag ? '<span class="guess">uncertain name or employer</span>' : ""))}
       ${g("Cross-check", srcs)}
-      ${g("Re-check", esc(c.recheck || ""))}
-      <div class="k m-only">Status</div><div class="m-only"><select data-k="${esc(k)}" data-f="status" aria-label="Status" style="font:inherit;font-size:13px;height:30px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)">${STATUSES.map(o => `<option ${s.status === o ? "selected" : ""}>${o}</option>`).join("")}</select></div>
-      <div class="k">Your notes</div><div class="notes"><input data-k="${esc(k)}" data-f="note" placeholder="Add a note" value="${esc(s.note || "")}"></div>
+      ${c.g ? g("Title source", c.source ? `<a href="${url(c.source)}" target="_blank" rel="noopener">Page found by web search</a>` : "") : ""}
+      ${c.g ? g("Possible duplicate", esc(c.dup)) : ""}
+      ${g("Re-check", c.g ? (c.inKey ? "Re-checked as a key individual" : "Not re-checked individually") : esc(c.recheck || ""))}
+      ${c.g && c.keyTab ? g("Key individuals", `<a href="#" data-goto="${esc(c.keyTab)}" data-q="${c.inKey ? esc(c.name) : ""}">Open ${esc(c.keyTab)} in Key individuals</a>` + (c.inKey ? " · this person is listed there too" : "")) : ""}
+      <div class="k m-only">Status</div><div class="m-only">${status}</div>
+      <div class="k">Your notes</div><div class="notes"><input data-k="${esc(k)}" data-f="note" aria-label="Your notes" placeholder="Add a note" value="${esc(s.note || "")}"></div>
     </div></td></tr>`;
-  }).join("") + "</tbody></table>";
+  }).join("") + "</tbody></table>" + (total.length > rows.length ? `<div class="more"><button class="plain" id="more">Show ${Math.min(STEP, total.length - rows.length)} more · ${num(rows.length)} of ${num(total.length)} shown</button></div>` : "");
 }
 
 $("#list").addEventListener("click", e => {
+  if (e.target.id === "more") { limit += STEP; render(); return; }
+  const go = e.target.closest("a[data-goto]");
+  if (go) { e.preventDefault(); setView("key"); current = go.dataset.goto; $("#q").value = go.dataset.q; tabs(); render(); return; }
+  const org = e.target.closest("a[data-org]");
+  if (org) { e.preventDefault(); orgOnly = org.dataset.org; limit = STEP; render(); window.scrollTo(0, 0); return; }
   if (e.target.closest("a, select, input")) return;
   const r = e.target.closest("tr.row"); if (!r) return;
-  open.has(r.dataset.k) ? open.delete(r.dataset.k) : open.add(r.dataset.k);
+  const k = r.dataset.k, viaButton = e.target.closest("button.name");
+  open.has(k) ? open.delete(k) : open.add(k);
   render();
+  if (viaButton) [...document.querySelectorAll("tr.row")].find(x => x.dataset.k === k)?.querySelector("button.name").focus();  // keep keyboard focus on the row
 });
 $("#list").addEventListener("change", e => {
   const el = e.target; if (!el.dataset.k) return;
   (store[el.dataset.k] ||= {})[el.dataset.f] = el.value; save();
   if (el.dataset.f === "status") render();
 });
-["q", "fn", "region", "tier", "hideDone"].forEach(id => $("#" + id).addEventListener("input", render));
+$("#chips").addEventListener("click", e => { if (e.target.id === "clearOrg") { orgOnly = ""; limit = STEP; render(); } });
+["q", "fn", "region", "tier", "hideDone", "orgType", "hasTitle", "customer"].forEach(id => $("#" + id).addEventListener("input", () => { limit = STEP; render(); }));
 
 $("#csv").addEventListener("click", () => {
-  const cols = ["company", "name", "title", "site", "country", "region", "fn", "score", "tier", "confidence", "why", "angle", "linkedin", "email", "emailGuess", "phone"];
-  const cell = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+  const cols = view === "amb"
+    ? ["company", "parent", "orgType", "name", "title", "unit", "site", "country", "hqOnly", "region", "fn", "score", "tier", "confidence", "why", "angle", "linkedin", "email", "phone", "customer", "programme", "of"]
+    : ["company", "name", "title", "site", "country", "region", "fn", "score", "tier", "confidence", "why", "angle", "linkedin", "email", "phone", "recheck"];
+  const cell = v => '"' + String(v === true ? "Yes" : v === false ? "" : v ?? "").replace(/"/g, '""') + '"';
   const lines = [[...cols, "status", "note"].join(",")].concat(filtered().map(c => {
     const s = store[key(c)] || {};
     return [...cols.map(k => cell(c[k])), cell(s.status || "Not contacted"), cell(s.note)].join(",");
   }));
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\n")], { type: "text/csv" }));
-  a.download = "woodsafe-key-individuals.csv"; a.click();
+  a.download = view === "amb" ? A.text.csv : "woodsafe-key-individuals.csv"; a.click();
 });
 
-tabs(); render();
+setView("key");
 </script>
 </body>
 </html>
